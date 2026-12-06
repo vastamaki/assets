@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-34 -34 68 68" width="68" height="68" role="img" aria-label="Ping">
+<style>@media (prefers-reduced-motion:no-preference){.a-pulse{transform-box:fill-box;transform-origin:center;animation:a-pulse 2.2s ease-out infinite}}@keyframes a-pulse{from{transform:scale(0.5);opacity:0.9}to{transform:scale(1.9);opacity:0}}</style>
+<g><circle r="15" fill="none" stroke="#c7384a" stroke-width="2.5" class="a-pulse"/></g>
+</svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -28 66 41" width="66" height="41" role="img" aria-label="Rowboat">
+<style>@media (prefers-reduced-motion:no-preference){.a-bob{animation:a-bob 5s ease-in-out infinite alternate}}@keyframes a-bob{from{transform:translate(-7px,0)}to{transform:translate(9px,-4px)}}</style>
+<g class="a-bob"><g stroke="#0c0b0c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-3.75-5V-8.75a3.75 3.75 0 0 1 7.5 0V-5Z" fill="#8f2f3d"/><circle cy="-16.25" r="3.75" fill="#857b80" stroke="none"/><path d="M-20-5H20Q17.5 5 10 5H-10Q-17.5 5-20-5Z" fill="#5c4532"/><path d="M-17.5 0h35" fill="none" stroke-width="1.2" opacity="0.45"/><path d="M2.5-8.75 16.25 5" fill="none"/><path d="M12.5 1.25 17.5 6.25" fill="none" stroke-width="5"/><path d="M12.5 1.25 17.5 6.25" fill="none" stroke="#6b5840" stroke-width="2.5"/></g></g>
+</svg>

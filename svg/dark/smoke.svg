@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -59 41 68" width="41" height="68" role="img" aria-label="Smoke">
+<style>@media (prefers-reduced-motion:no-preference){.a-smoke circle{transform-box:fill-box;transform-origin:center;animation:a-smoke 4s ease-out infinite}.a-smoke circle:nth-child(2){animation-delay:-1.3s}.a-smoke circle:nth-child(3){animation-delay:-2.6s}}@keyframes a-smoke{from{transform:translate(0,0) scale(0.5);opacity:0.85}to{transform:translate(14px,-44px) scale(1.7);opacity:0}}</style>
+<g class="a-smoke" fill="#38373d"><circle r="5"/><circle r="5"/><circle r="5"/></g>
+</svg>

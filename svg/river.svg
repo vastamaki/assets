@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-147 -49 304 96" width="304" height="96" role="img" aria-label="River">
+<style>@media (prefers-reduced-motion:no-preference){.a-flow{animation:a-flow 2.4s linear infinite}}@keyframes a-flow{to{stroke-dashoffset:-44}}</style>
+<g fill="none" stroke-linecap="round"><path d="M-120 20C-60-30-20 40 40 0S110-20 130 10" stroke="#f1e3ca" stroke-width="45"/><path d="M-120 20C-60-30-20 40 40 0S110-20 130 10" stroke="#cfe3ea" stroke-width="35"/><path d="M-120 20C-60-30-20 40 40 0S110-20 130 10" stroke="#bcd9e3" stroke-width="20"/><path d="M-120 20C-60-30-20 40 40 0S110-20 130 10" stroke="#fffaf7" stroke-width="2.2" stroke-dasharray="12 32" class="a-flow"/></g>
+</svg>

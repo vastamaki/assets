@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -42 64 72" width="64" height="72" role="img" aria-label="Ladybird">
+<style>@media (prefers-reduced-motion:no-preference){.a-crawl{animation:a-crawl 9s ease-in-out infinite alternate}}@keyframes a-crawl{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(26px,-10px) rotate(24deg)}}</style>
+<g class="a-crawl"><g><path d="M-5-7.5l-5-5M0-7.5l1.25-7.5M5-5l5-5M-5 7.5l-5 5M0 7.5l1.25 7.5M5 5l5 5" fill="none" stroke="#2a2628" stroke-width="1.6" stroke-linecap="round"/><ellipse rx="10" ry="7.5" fill="#c7384a" stroke="#2a2628" stroke-width="2"/><circle cx="10" r="5" fill="#2a2628"/><path d="M-10 0H7.5" stroke="#2a2628" stroke-width="1.5"/><circle cx="-2.5" cy="-3.75" r="1.875" fill="#2a2628"/><circle cx="-5" cy="3.75" r="1.875" fill="#2a2628"/><circle cx="2.5" cy="3.75" r="1.5" fill="#2a2628"/></g></g>
+</svg>

@@ -1,0 +1,47 @@
+{
+  "name": "@vastamaki/assets",
+  "version": "0.2.0",
+  "description": "Hand-drawn SVG pieces, their palette and their animations.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react/index.ts",
+    "./assets.css": "./assets.css",
+    "./svg/*": "./svg/*"
+  },
+  "files": [
+    "src",
+    "svg",
+    "assets.css"
+  ],
+  "scripts": {
+    "generate": "bun run scripts/generate.tsx",
+    "add": "bun run scripts/add.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "check": "biome check",
+    "format": "biome check --write"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/bun": "^1.4.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2"
+  }
+}

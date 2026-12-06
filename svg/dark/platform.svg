@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -40 102 51" width="102" height="51" role="img" aria-label="Platform">
+<style>.a-hand{font-family:var(--a-hand,"Caveat","Bradley Hand",cursive);font-weight:600}</style>
+<g stroke="#0c0b0c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="5" cy="2.5" rx="45" ry="3.75" fill="#0c0b0c" opacity="0.13" stroke="none"/><path d="M-22.5-5V-20M22.5-5V-20" stroke="#0c0b0c" stroke-width="4.2"/><path d="M-22.5-5V-20M22.5-5V-20" stroke="#5a5760" stroke-width="1.8"/><rect x="-30" y="-35" width="60" height="15" rx="2.5" fill="#5a5457"/><text y="-23.5" font-size="12" text-anchor="middle" fill="#0c0b0c" stroke="none" class="a-hand">Asema</text><path d="M-42.5 0V-5H42.5V0Z" fill="#38373d"/><path d="M-40-5h80" stroke="#ffd45e" stroke-width="1.6"/></g>
+</svg>
