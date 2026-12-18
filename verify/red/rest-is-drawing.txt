@@ -1,0 +1,29 @@
+# made by 100x verify mutate
+# command: bun test src/rig/rig.test.ts -t "at rest"
+# defect: src/rig/markup.ts:165 word: "g" becomes "butt"
+# exit: 1
+# digest: a45d77dc6d6f6cbe
+FAIL  rest-is-drawing. a planted defect made the check fail at src/rig/markup.ts:165: word: "g" becomes "butt" (exit 1)
+bun test v1.4.5 (a7733435c)
+
+src/rig/rig.test.ts:
+279 |         );
+280 |         if ((a[index] ?? 0) < 250 || (a[index + 1] ?? 0) < 250) painted++;
+281 |         if (diff > 64) off++;
+282 |       }
+283 |       // flattening curves into short steps moves an edge by a hair, never a shape
+284 |       expect(off / painted).toBeLessThan(0.01);
+                                  ^
+error: expect(received).toBeLessThan(expected)
+
+Expected: < 0.01
+Received: 0.06021790341578327
+
+      at <anonymous> (<project>/src/rig/rig.test.ts:284:29)
+(fail) a rig > at rest looks exactly like its drawings, placed by hand [170.16ms]
+
+ 1 pass
+ 27 filtered out
+ 1 fail
+ 114494 expect() calls
+Ran 2 tests across 1 file. [217.00ms]

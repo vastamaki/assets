@@ -7,6 +7,8 @@
 @import "@vastamaki/assets/assets.css";
 
 @custom-variant dark (&:where([data-dark], [data-dark] *));
+/* a phone on its side: too short to stack the sheet over its controls */
+@custom-variant short (@media (max-height: 500px) and (max-width: 1023.98px));
 
 :root {
   --bg: #fffaf7;

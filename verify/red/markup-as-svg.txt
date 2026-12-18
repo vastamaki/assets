@@ -1,0 +1,45 @@
+# made by 100x verify mutate
+# command: bun test src/rig/rig.test.ts -t "reading kit markup"
+# defect: src/rig/markup.ts:43 word: "fill" becomes "butt"
+# exit: 1
+# digest: 7f98d703ee906b2e
+FAIL  markup-as-svg. a planted defect made the check fail at src/rig/markup.ts:43: word: "fill" becomes "butt" (exit 1)
+bun test v1.4.5 (a7733435c)
+
+src/rig/rig.test.ts:
+146 | }
+147 | 
+148 | describe("reading kit markup", () => {
+149 |   test("draws every shape, command, transform and paint exactly as SVG does", () => {
+150 |     const wrong = FIXTURES.filter(([body, box]) => differ(WRAP(body), asPaths(WRAP(body)), box, 8) >= 0.02).map(([body]) => body);
+151 |     expect(wrong).toEqual([]);
+                        ^
+error: expect(received).toEqual(expected)
+
+- []
++ [
++   "<path d="M10 40A20 10 30 0 1 50 40A12 12 0 1 0 80 45L95 30Z" fill="#c33" fill-opacity="0.6"/>",
++   "<path d="m110 40 a8 14 -20 1 1 10 20 h-10 v-8z" fill="#3a3"/>",
++   "<path d="M0 0H20V20H0ZM5 5H15V15H5Z" fill="#c33" fill-rule="evenodd"/>",
++   "<rect x="10" y="70" width="30" height="20" rx="6" fill="#36c"/>",
++   "<rect x="10" y="70" width="30" height="20" ry="8" fill="#36c"/>",
++   "<rect x="50" y="70" width="20" height="25" fill="#c93" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="4"/>",
++   "<circle cx="90" cy="80" r="9" fill="#999"/>",
++   "<ellipse cx="115" cy="80" rx="11" ry="5" fill="#6c6" transform="rotate(30 115 80)"/>",
++   "<polygon points="10,110 30,100 40,120" fill="#939"/>",
++   "<g transform="translate(20 140) skewX(20) scale(1.5 1)"><rect width="12" height="10" fill="#f80"/></g>",
++   "<g transform="translate(60 140) skewY(25)"><rect width="12" height="10" fill="#08f"/></g>",
++   "<g transform="matrix(0.8 0.3 -0.3 0.8 100 135)" opacity="0.7"><rect width="14" height="10" rx="2" ry="4" fill="#0a8"/></g>",
++ ]
+
+- Expected  - 1
++ Received  + 14
+
+      at <anonymous> (<project>/src/rig/rig.test.ts:151:19)
+(fail) reading kit markup > draws every shape, command, transform and paint exactly as SVG does [2253.30ms]
+
+ 6 pass
+ 22 filtered out
+ 1 fail
+ 28 expect() calls
+Ran 7 tests across 1 file. [2.28s]

@@ -1,0 +1,43 @@
+# made by 100x verify mutate
+# command: bun test src/doc/bend.test.ts -t 'one drawing that bends'
+# defect: src/doc/bend.ts:89 word: "top" becomes "trail"
+# exit: 1
+# digest: 187dfc28d1f1d5a0
+FAIL  bend-moves. a planted defect made the check fail at src/doc/bend.ts:89: word: "top" becomes "trail" (exit 1)
+bun test v1.4.5 (a7733435c)
+
+src/doc/bend.test.ts:
+205 |     const shapes = readMarkup(spec.svg, { step: rig.step });
+206 |     const part: CompiledPart = { spec, shapes };
+207 |     if (spec.spine) {
+208 |       const { from, to } = spec.spine;
+209 |       const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+210 |       if (!(length > 0)) throw new Error(`rig ${rig.id}: part ${spec.id} has a spine of no length`);
+                                                                                                        ^
+error: rig a: part a has a spine of no length
+      at <anonymous> (<project>/src/rig/rig.ts:210:99)
+      at map (1:11)
+      at compile (<project>/src/rig/rig.ts:203:27)
+      at pose (<project>/src/rig/rig.ts:376:28)
+      at <anonymous> (<project>/src/doc/bend.test.ts:96:25)
+(fail) one drawing that bends > Swim makes a single drawing move, and not at rest [1.72ms]
+107 |   test("every move poses on every kind of drawing", () => {
+108 |     for (const move of ["swim", "sway", "ripple", "wiggle", "flap"] as const) {
+109 |       const doc = bendWith(sheet(fish("a", 100, 100, { rotate: 20, scale: 1.5 })), "a", move);
+110 |       const [one] = rigsOf(doc);
+111 |       expect(one).toBeDefined();
+112 |       expect(() => pose(one?.rig as Rig, 0.4)).not.toThrow();
+                                                         ^
+error: expect(received).not.toThrow()
+
+Error name: "Error"
+Error message: "rig a: part a has a spine of no length"
+
+      at <anonymous> (<project>/src/doc/bend.test.ts:112:52)
+(fail) one drawing that bends > every move poses on every kind of drawing [0.23ms]
+
+ 1 pass
+ 16 filtered out
+ 2 fail
+ 5 expect() calls
+Ran 3 tests across 1 file. [8.00ms]

@@ -33,6 +33,9 @@ export interface Editing {
   step: number | null;
   setStep: (index: number | null) => void;
   openStep: (id: string, index: number) => void;
+  /** The drawing waiting for a click on what it should hang off. */
+  hanging: string | null;
+  setHanging: (id: string | null) => void;
   actions: Actions;
 }
 

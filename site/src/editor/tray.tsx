@@ -37,7 +37,7 @@ const Shapes = memo(function Shapes({ onPick }: { onPick: (block: Block) => void
           key={block.name}
           type="button"
           title={block.name}
-          aria-label={`Add a ${block.name.toLowerCase()}`}
+          aria-label={`Add ${/^[aeiou]/i.test(block.name) ? "an" : "a"} ${block.name.toLowerCase()}`}
           onClick={() => onPick(block)}
           className="flex aspect-square items-center justify-center rounded-xl transition-colors hover:bg-surface"
         >

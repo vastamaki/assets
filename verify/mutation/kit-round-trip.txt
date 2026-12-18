@@ -1,0 +1,136 @@
+$ bun test src/doc/bend.test.ts -t 'poses as the kit'
+mutate kit-round-trip
+files src/doc/bend.ts
+planted 60 of 947 possible edits (sampled, seed 1, at most 60).
+killed    3. The check failed on a planted defect.
+survived  57. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     3 of 60 caught of the defects that ran, 5%.
+
+survivors. Each is a defect the check did not notice.
+  src/doc/bend.ts:30  word: "swim" becomes "left"
+  src/doc/bend.ts:30  word: "ripple" becomes "flap"
+  src/doc/bend.ts:31  word: "top" becomes "sway"
+  src/doc/bend.ts:31  word: "top" becomes "flap"
+  src/doc/bend.ts:89  word: "top" becomes "trail"
+  src/doc/bend.ts:99  word: "bottom" becomes "flap"
+  src/doc/bend.ts:108  word: "left" becomes "swim"
+  src/doc/bend.ts:111  arithmetic: * becomes /
+  src/doc/bend.ts:118  word: "right" becomes "sway"
+  src/doc/bend.ts:121  word: "wave" becomes "trail"
+  src/doc/bend.ts:121  number: 1 becomes 0
+  src/doc/bend.ts:124  word: "flap" becomes "sway"
+  src/doc/bend.ts:130  number: 0 becomes 1
+  src/doc/bend.ts:131  word: "flap" becomes "ripple"
+  src/doc/bend.ts:131  word: "flap" becomes "left"
+  src/doc/bend.ts:144  number: 0.35 becomes 1.35
+  src/doc/bend.ts:153  word: "text" becomes "ripple"
+  src/doc/bend.ts:153  boolean: false becomes true
+  src/doc/bend.ts:155  logic: && becomes ||
+  src/doc/bend.ts:158  number: 180 becomes 181
+  src/doc/bend.ts:174  word: "left" becomes "trail"
+  src/doc/bend.ts:174  word: "top" becomes "swim"
+  src/doc/bend.ts:177  word: "top" becomes "ripple"
+  src/doc/bend.ts:191  condition: amount === 1 && speed === 1 becomes false
+  src/doc/bend.ts:193  compare: === becomes !==
+  src/doc/bend.ts:255  arithmetic: / becomes *
+  src/doc/bend.ts:295  compare: !== becomes ===
+  src/doc/bend.ts:301  condition: !node.bend?.hang becomes true
+  src/doc/bend.ts:320  boolean: false becomes true
+  src/doc/bend.ts:327  operand: delete !parent ||
+  src/doc/bend.ts:327  word: "text" becomes "wiggle"
+  src/doc/bend.ts:349  logic: || becomes &&
+  src/doc/bend.ts:357  arithmetic: - becomes +
+  src/doc/bend.ts:362  logic: && becomes ||
+  src/doc/bend.ts:378  word: "left" becomes "trail"
+  src/doc/bend.ts:378  word: "right" becomes "swim"
+  src/doc/bend.ts:378  word: "right" becomes "ripple"
+  src/doc/bend.ts:378  word: "bottom" becomes "trail"
+  src/doc/bend.ts:396  arithmetic: / becomes *
+  src/doc/bend.ts:397  word: "bottom" becomes "trail"
+  src/doc/bend.ts:409  throw: delete throw new Error("a drawing cannot hang off itself");
+  src/doc/bend.ts:410  condition: node.kind === "text" || on.kind === "text" becomes false
+  src/doc/bend.ts:410  word: "text" becomes "sway"
+  src/doc/bend.ts:430  condition: node.id !== id becomes false
+  src/doc/bend.ts:462  arithmetic: * becomes /
+  src/doc/bend.ts:465  compare: !== becomes ===
+  src/doc/bend.ts:465  number: 1 becomes 0
+  src/doc/bend.ts:485  logic: && becomes ||
+  src/doc/bend.ts:503  compare: === becomes !==
+  src/doc/bend.ts:506  operand: delete || (move?.bends ?? motions.some((one) => one.kind === "wave" || one.kind === "sway"))
+  src/doc/bend.ts:520  compare: === becomes !==
+  src/doc/bend.ts:562  number: 2 becomes 3
+  src/doc/bend.ts:569  number: 1.5 becomes 2.5
+  src/doc/bend.ts:576  boolean: false becomes true
+  src/doc/bend.ts:579  word: "box" becomes "sway"
+  src/doc/bend.ts:579  word: "p" becomes "swim"
+  src/doc/bend.ts:622  arithmetic: + becomes -
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  src/doc/bend.ts:30  word: "swim" becomes "left"
+  survived  src/doc/bend.ts:30  word: "ripple" becomes "flap"
+  survived  src/doc/bend.ts:31  word: "top" becomes "sway"
+  survived  src/doc/bend.ts:31  word: "top" becomes "flap"
+  survived  src/doc/bend.ts:89  word: "top" becomes "trail"
+  survived  src/doc/bend.ts:99  word: "bottom" becomes "flap"
+  survived  src/doc/bend.ts:108  word: "left" becomes "swim"
+  survived  src/doc/bend.ts:111  arithmetic: * becomes /
+  survived  src/doc/bend.ts:118  word: "right" becomes "sway"
+  survived  src/doc/bend.ts:121  word: "wave" becomes "trail"
+  survived  src/doc/bend.ts:121  number: 1 becomes 0
+  survived  src/doc/bend.ts:124  word: "flap" becomes "sway"
+  survived  src/doc/bend.ts:130  number: 0 becomes 1
+  survived  src/doc/bend.ts:131  word: "flap" becomes "ripple"
+  survived  src/doc/bend.ts:131  word: "flap" becomes "left"
+  survived  src/doc/bend.ts:144  number: 0.35 becomes 1.35
+  survived  src/doc/bend.ts:153  word: "text" becomes "ripple"
+  survived  src/doc/bend.ts:153  boolean: false becomes true
+  survived  src/doc/bend.ts:155  logic: && becomes ||
+  survived  src/doc/bend.ts:158  number: 180 becomes 181
+  survived  src/doc/bend.ts:174  word: "left" becomes "trail"
+  survived  src/doc/bend.ts:174  word: "top" becomes "swim"
+  survived  src/doc/bend.ts:177  word: "top" becomes "ripple"
+  survived  src/doc/bend.ts:191  condition: amount === 1 && speed === 1 becomes false
+  survived  src/doc/bend.ts:193  compare: === becomes !==
+  survived  src/doc/bend.ts:255  arithmetic: / becomes *
+  survived  src/doc/bend.ts:295  compare: !== becomes ===
+  survived  src/doc/bend.ts:301  condition: !node.bend?.hang becomes true
+  survived  src/doc/bend.ts:320  boolean: false becomes true
+  survived  src/doc/bend.ts:327  operand: delete !parent ||
+  survived  src/doc/bend.ts:327  word: "text" becomes "wiggle"
+  survived  src/doc/bend.ts:349  logic: || becomes &&
+  survived  src/doc/bend.ts:357  arithmetic: - becomes +
+  survived  src/doc/bend.ts:362  logic: && becomes ||
+  survived  src/doc/bend.ts:378  word: "left" becomes "trail"
+  survived  src/doc/bend.ts:378  word: "right" becomes "swim"
+  survived  src/doc/bend.ts:378  word: "right" becomes "ripple"
+  survived  src/doc/bend.ts:378  word: "bottom" becomes "trail"
+  survived  src/doc/bend.ts:396  arithmetic: / becomes *
+  survived  src/doc/bend.ts:397  word: "bottom" becomes "trail"
+  survived  src/doc/bend.ts:409  throw: delete throw new Error("a drawing cannot hang off itself");
+  survived  src/doc/bend.ts:410  condition: node.kind === "text" || on.kind === "text" becomes false
+  survived  src/doc/bend.ts:410  word: "text" becomes "sway"
+  survived  src/doc/bend.ts:430  condition: node.id !== id becomes false
+  survived  src/doc/bend.ts:462  arithmetic: * becomes /
+  survived  src/doc/bend.ts:465  compare: !== becomes ===
+  survived  src/doc/bend.ts:465  number: 1 becomes 0
+  survived  src/doc/bend.ts:485  logic: && becomes ||
+  survived  src/doc/bend.ts:503  compare: === becomes !==
+  survived  src/doc/bend.ts:506  operand: delete || (move?.bends ?? motions.some((one) => one.kind === "wave" || one.kind === "sway"))
+  killed    src/doc/bend.ts:511  number: 0 becomes 1. exit 1
+  survived  src/doc/bend.ts:520  compare: === becomes !==
+  survived  src/doc/bend.ts:562  number: 2 becomes 3
+  survived  src/doc/bend.ts:569  number: 1.5 becomes 2.5
+  survived  src/doc/bend.ts:576  boolean: false becomes true
+  survived  src/doc/bend.ts:579  word: "box" becomes "sway"
+  survived  src/doc/bend.ts:579  word: "p" becomes "swim"
+  killed    src/doc/bend.ts:592  number: 0 becomes 1. exit 1
+  killed    src/doc/bend.ts:600  operand: delete && rig.shadow. exit 1
+  survived  src/doc/bend.ts:622  arithmetic: + becomes -

@@ -1,0 +1,29 @@
+# made by 100x verify mutate
+# command: bun test src/rig/rig.test.ts -t "motions"
+# defect: src/rig/rig.ts:153 number: 180 becomes 181
+# exit: 1
+# digest: 04c0a0fb22b90525
+FAIL  motions-as-declared. a planted defect made the check fail at src/rig/rig.ts:153: number: 180 becomes 181 (exit 1)
+bun test v1.4.5 (a7733435c)
+
+src/rig/rig.test.ts:
+379 |     const still: Rig = {
+380 |       ...strip,
+381 |       parts: strip.parts.map((part) => (part.id === "paddle" ? { ...part, motions: [] } : part)),
+382 |     };
+383 |     const turn = (t: number) => (pose(strip, t).frames.paddle?.angle ?? 0) - (pose(still, t).frames.paddle?.angle ?? 0);
+384 |     expect(close(turn(0.25), Math.PI / 6, 1e-9)).toBe(true);
+                                                       ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (<project>/src/rig/rig.test.ts:384:50)
+(fail) motions > flap rotates a part about its joint [0.31ms]
+
+ 4 pass
+ 24 filtered out
+ 1 fail
+ 7 expect() calls
+Ran 5 tests across 1 file. [26.00ms]

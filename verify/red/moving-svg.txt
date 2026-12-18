@@ -1,0 +1,49 @@
+# made by 100x verify mutate
+# command: bun test src/doc/moving.test.ts
+# defect: src/doc/moving.ts:43 number: 0.12 becomes 1.12
+# exit: 1
+# digest: 2e69bdedeb15c2fb
+FAIL  moving-svg. a planted defect made the check fail at src/doc/moving.ts:43: number: 0.12 becomes 1.12 (exit 1)
+bun test v1.4.5 (a7733435c)
+
+src/doc/moving.test.ts:
+86 |   });
+87 | });
+88 | 
+89 | describe("the loop", () => {
+90 |   test("periods that fit whole are kept exactly", () => {
+91 |     expect(loopOf([1, 0.5, 0.25])).toEqual({ seconds: 1, nudge: 0 });
+                                        ^
+error: expect(received).toEqual(expected)
+
+  {
+-   "nudge": 0,
+-   "seconds": 1,
++   "nudge": 0.75,
++   "seconds": 0.25,
+  }
+
+- Expected  - 2
++ Received  + 2
+
+      at <anonymous> (<project>/src/doc/moving.test.ts:91:36)
+(fail) the loop > periods that fit whole are kept exactly [0.56ms]
+94 |   test("the koi's body and fins share a loop, each nudged by at most 12 percent", () => {
+95 |     const periods = rigById["koi-swimming"].parts.flatMap((part) =>
+96 |       (part.motions ?? []).flatMap((motion) => (motion.kind === "follow" ? [] : [motion.period])),
+97 |     );
+98 |     const { seconds, nudge } = loopOf(periods);
+99 |     expect(nudge).toBeLessThanOrEqual(0.12);
+                       ^
+error: expect(received).toBeLessThanOrEqual(expected)
+
+Expected: <= 0.12
+Received: 0.41176470588235287
+
+      at <anonymous> (<project>/src/doc/moving.test.ts:99:19)
+(fail) the loop > the koi's body and fins share a loop, each nudged by at most 12 percent [0.18ms]
+
+ 13 pass
+ 2 fail
+ 2843 expect() calls
+Ran 15 tests across 1 file. [73.00ms]

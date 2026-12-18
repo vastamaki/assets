@@ -1,4 +1,15 @@
-import { type Asset, blank, type Doc, groundOf, type KitNode, newId, parseDoc, still } from "@vastamaki/assets";
+import {
+  type Asset,
+  blank,
+  type Doc,
+  docFromRig,
+  groundOf,
+  type KitNode,
+  newId,
+  parseDoc,
+  type Rig,
+  still,
+} from "@vastamaki/assets";
 import { remix } from "./remix";
 
 export interface SavedDoc {
@@ -10,7 +21,39 @@ export interface SavedDoc {
 const DOCS = "drawings";
 const OPEN = "drawing";
 
+/**
+ * Rigs kept by the rig editor that came before: each becomes a drawing that
+ * moves as it did, once, and the old keys go.
+ */
+function bringOldRigs(): SavedDoc[] {
+  try {
+    const old = JSON.parse(localStorage.getItem("rigs") ?? "[]") as { rig?: Rig; updated?: number }[];
+    const docs = old.flatMap((one): SavedDoc[] => {
+      if (!one?.rig || !Array.isArray(one.rig.parts) || !one.rig.parts.length) return [];
+      try {
+        return [{ id: newId(), doc: docFromRig(one.rig), updated: one.updated ?? Date.now() }];
+      } catch {
+        return [];
+      }
+    });
+    localStorage.removeItem("rigs");
+    localStorage.removeItem("rig");
+    return docs;
+  } catch {
+    return [];
+  }
+}
+
 export function loadDocs(): SavedDoc[] {
+  if (localStorage.getItem("rigs") !== null) {
+    const brought = bringOldRigs();
+    if (brought.length) {
+      try {
+        const was = JSON.parse(localStorage.getItem(DOCS) ?? "[]") as SavedDoc[];
+        saveDocs([...brought, ...was]);
+      } catch {}
+    }
+  }
   try {
     const list = JSON.parse(localStorage.getItem(DOCS) ?? "[]") as SavedDoc[];
     return list.flatMap((one) => {

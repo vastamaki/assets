@@ -1,0 +1,114 @@
+$ bun test src/doc/moving.test.ts
+mutate moving-svg
+files src/doc/moving.ts
+planted 60 of 197 possible edits (sampled, seed 1, at most 60).
+killed    25 (2 by a timeout). The check failed on a planted defect.
+survived  35. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     25 of 60 caught of the defects that ran, 41.7%. Without the 2 that only ran out of time: 23 of 60, 38.3%.
+
+survivors. Each is a defect the check did not notice.
+  src/doc/moving.ts:35  word: "follow" becomes "Z"
+  src/doc/moving.ts:35  word: "follow" becomes "none"
+  src/doc/moving.ts:35  word: "follow" becomes "kind"
+  src/doc/moving.ts:44  number: 0 becomes 1
+  src/doc/moving.ts:69  arithmetic: / becomes *
+  src/doc/moving.ts:96  compare: > becomes >=
+  src/doc/moving.ts:96  logic: || becomes &&
+  src/doc/moving.ts:96  compare: < becomes <=
+  src/doc/moving.ts:106  number: 0 becomes 1
+  src/doc/moving.ts:108  number: 0 becomes 1
+  src/doc/moving.ts:109  number: 0 becomes 1
+  src/doc/moving.ts:111  number: 1 becomes 0
+  src/doc/moving.ts:114  number: 0 becomes 1
+  src/doc/moving.ts:115  compare: > becomes >=
+  src/doc/moving.ts:121  number: 0 becomes 1
+  src/doc/moving.ts:127  compare: < becomes <=
+  src/doc/moving.ts:141  condition: at.length < 2 becomes false
+  src/doc/moving.ts:141  number: 2 becomes 3
+  src/doc/moving.ts:151  number: 1000 becomes 1001
+  src/doc/moving.ts:151  number: 1000 becomes 1001
+  src/doc/moving.ts:156  compare: === becomes !==
+  src/doc/moving.ts:163  compare: > becomes >=
+  src/doc/moving.ts:164  number: 0 becomes 1
+  src/doc/moving.ts:165  arithmetic: * becomes /
+  src/doc/moving.ts:172  condition: rest.shadow becomes false
+  src/doc/moving.ts:180  compare: !== becomes ===
+  src/doc/moving.ts:180  word: "none" becomes "kind"
+  src/doc/moving.ts:180  word: "none" becomes "raw"
+  src/doc/moving.ts:207  number: 6 becomes 7
+  src/doc/moving.ts:216  boolean: false becomes true
+  src/doc/moving.ts:219  condition: !rigs.length becomes false
+  src/doc/moving.ts:227  logic: || becomes &&
+  src/doc/moving.ts:227  number: 1 becomes 0
+  src/doc/moving.ts:231  word: "kind" becomes "follow"
+  src/doc/moving.ts:231  word: "kind" becomes "raw"
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  src/doc/moving.ts:35  word: "follow" becomes "Z"
+  survived  src/doc/moving.ts:35  word: "follow" becomes "none"
+  survived  src/doc/moving.ts:35  word: "follow" becomes "kind"
+  killed    src/doc/moving.ts:43  number: 0.12 becomes 1.12. exit 1
+  survived  src/doc/moving.ts:44  number: 0 becomes 1
+  killed    src/doc/moving.ts:47  arithmetic: * becomes /. timed out after 10 s
+  killed    src/doc/moving.ts:54  arithmetic: - becomes +. exit 1
+  survived  src/doc/moving.ts:69  arithmetic: / becomes *
+  killed    src/doc/moving.ts:70  arithmetic: * becomes /. exit 1
+  killed    src/doc/moving.ts:79  word: "follow" becomes "Z". exit 1
+  killed    src/doc/moving.ts:79  word: "follow" becomes "raw". exit 1
+  survived  src/doc/moving.ts:96  compare: > becomes >=
+  survived  src/doc/moving.ts:96  logic: || becomes &&
+  survived  src/doc/moving.ts:96  compare: < becomes <=
+  killed    src/doc/moving.ts:98  number: 1 becomes 0. exit 1
+  killed    src/doc/moving.ts:100  number: 0 becomes 1. exit 1
+  killed    src/doc/moving.ts:101  condition: stack.length becomes false. exit 1
+  survived  src/doc/moving.ts:106  number: 0 becomes 1
+  killed    src/doc/moving.ts:107  number: 2 becomes 3. exit 1
+  killed    src/doc/moving.ts:107  number: 1 becomes 0. exit 1
+  survived  src/doc/moving.ts:108  number: 0 becomes 1
+  killed    src/doc/moving.ts:108  arithmetic: - becomes +. exit 1
+  killed    src/doc/moving.ts:109  arithmetic: + becomes -. exit 1
+  survived  src/doc/moving.ts:109  number: 0 becomes 1
+  survived  src/doc/moving.ts:111  number: 1 becomes 0
+  killed    src/doc/moving.ts:113  number: 2 becomes 3. exit 1
+  killed    src/doc/moving.ts:113  arithmetic: + becomes -. exit 1
+  killed    src/doc/moving.ts:113  arithmetic: - becomes +. exit 1
+  survived  src/doc/moving.ts:114  number: 0 becomes 1
+  killed    src/doc/moving.ts:114  arithmetic: - becomes +. exit 1
+  killed    src/doc/moving.ts:114  arithmetic: / becomes *. exit 1
+  survived  src/doc/moving.ts:115  compare: > becomes >=
+  killed    src/doc/moving.ts:121  condition: far >= 0 becomes true. timed out after 10 s
+  survived  src/doc/moving.ts:121  number: 0 becomes 1
+  killed    src/doc/moving.ts:127  number: 0 becomes 1. exit 1
+  survived  src/doc/moving.ts:127  compare: < becomes <=
+  survived  src/doc/moving.ts:141  condition: at.length < 2 becomes false
+  survived  src/doc/moving.ts:141  number: 2 becomes 3
+  survived  src/doc/moving.ts:151  number: 1000 becomes 1001
+  survived  src/doc/moving.ts:151  number: 1000 becomes 1001
+  survived  src/doc/moving.ts:156  compare: === becomes !==
+  survived  src/doc/moving.ts:163  compare: > becomes >=
+  killed    src/doc/moving.ts:163  number: 0 becomes 1. exit 1
+  survived  src/doc/moving.ts:164  number: 0 becomes 1
+  survived  src/doc/moving.ts:165  arithmetic: * becomes /
+  killed    src/doc/moving.ts:168  logic: && becomes ||. exit 1
+  killed    src/doc/moving.ts:172  condition: rest.shadow becomes true. exit 1
+  survived  src/doc/moving.ts:172  condition: rest.shadow becomes false
+  survived  src/doc/moving.ts:180  compare: !== becomes ===
+  survived  src/doc/moving.ts:180  word: "none" becomes "kind"
+  survived  src/doc/moving.ts:180  word: "none" becomes "raw"
+  survived  src/doc/moving.ts:207  number: 6 becomes 7
+  killed    src/doc/moving.ts:214  boolean: true becomes false. exit 1
+  survived  src/doc/moving.ts:216  boolean: false becomes true
+  survived  src/doc/moving.ts:219  condition: !rigs.length becomes false
+  survived  src/doc/moving.ts:227  logic: || becomes &&
+  survived  src/doc/moving.ts:227  number: 1 becomes 0
+  survived  src/doc/moving.ts:231  word: "kind" becomes "follow"
+  survived  src/doc/moving.ts:231  word: "kind" becomes "raw"
+  killed    src/doc/moving.ts:232  word: "raw" becomes "Z". exit 1

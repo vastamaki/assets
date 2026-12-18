@@ -1,4 +1,5 @@
 import { type AssetId, byId } from "../generated/catalog";
+import type { Bend } from "./bend";
 import type { Motion } from "./moves";
 
 export type Paint = string;
@@ -28,6 +29,8 @@ interface Common extends Pose {
   delay?: number;
   shadow?: boolean;
   attrs?: Record<string, string>;
+  /** How the drawing bends and what it hangs off: see `bend.ts`. */
+  bend?: Bend;
 }
 
 export interface Style {
@@ -127,6 +130,34 @@ const valid = (node: Node): boolean =>
   (node.kind !== "kit" || node.asset in byId) &&
   (node.kind !== "group" || node.children.every(valid));
 
+/**
+ * Kit pieces that were renamed when the fish were redrawn in 0.3: the swimming
+ * fish lost "-swimming", and the old still fish became the new swimming ones.
+ */
+export const renamedAssets: Readonly<Record<string, string>> = {
+  "koi-swimming": "koi",
+  "koi-showa-swimming": "koi-showa",
+  "koi-tancho-swimming": "koi-tancho",
+  "koi-ogon-swimming": "koi-ogon",
+  "minnow-swimming": "minnow",
+};
+
+/** Kit pieces that are gone: the old fish tails, now part of each fish. */
+const goneAssets = new Set(["koi-tail", "koi-ogon-tail", "minnow-tail"]);
+
+/** A saved drawing's nodes with renamed pieces under their new names and gone ones left out. */
+function upgrade(nodes: Node[]): Node[] {
+  return nodes.flatMap((node): Node[] => {
+    if (node.kind === "kit") {
+      if (goneAssets.has(node.asset)) return [];
+      const asset = renamedAssets[node.asset];
+      return [asset ? ({ ...node, asset } as Node) : node];
+    }
+    if (node.kind === "group") return [{ ...node, children: upgrade(node.children) }];
+    return [node];
+  });
+}
+
 export function parseDoc(text: string): Doc | null {
   try {
     const renamed = text.replace(/\ba-night\b/g, "a-dark").replace(/\ba-day\b/g, "a-light");
@@ -136,6 +167,7 @@ export function parseDoc(text: string): Doc | null {
       delete doc.night;
     }
     if (doc?.v !== 1 || !Array.isArray(doc.nodes) || !Number.isFinite(doc.w) || !Number.isFinite(doc.h)) return null;
+    doc.nodes = upgrade(doc.nodes);
     return doc.nodes.every(valid) ? doc : null;
   } catch {
     return null;

@@ -16,7 +16,8 @@ import {
   shadowNodes,
   transformOf,
 } from "@vastamaki/assets";
-import { type CSSProperties, useMemo, useRef, useState } from "react";
+import { type CSSProperties, Fragment, useMemo, useRef, useState } from "react";
+import { BendHandles, HangPicker, Joins, RigLayer, useRigs } from "./bend-view";
 import { useEditing } from "./context";
 import { stopName } from "./controls";
 import { useGestures } from "./gestures";
@@ -66,6 +67,10 @@ export function Canvas() {
   const stickers = useMemo(() => docMoves(doc), [doc]);
   const shadows = shadowNodes(doc);
   const ground = groundOf(doc);
+  const rigs = useRigs();
+  // while it plays, a drawing in a rig is drawn by its rig: bent, and moving with what it hangs off
+  const inRig = new Map<string, (typeof rigs)[number]>();
+  if (editing.playing) for (const rig of rigs) for (const id of rig.members) inRig.set(id, rig);
 
   const drawing = gestures.penId ? find(doc.nodes, gestures.penId) : undefined;
   const tip = drawing?.kind === "path" ? drawing.points[drawing.points.length - 1] : undefined;
@@ -95,7 +100,7 @@ export function Canvas() {
 
   return (
     <div
-      className="relative h-[min(56vh,var(--fit))] min-h-0 lg:h-auto lg:flex-1"
+      className="relative -order-2 h-[min(52dvh,var(--fit))] min-h-0 shrink-0 bg-bg pt-3 max-lg:sticky max-lg:top-0 max-lg:z-20 max-lg:border-b max-lg:border-line short:col-start-1 short:row-span-3 short:row-start-1 short:h-[calc(100dvh-7.25rem)] short:self-start short:border-r short:border-b-0 lg:order-none lg:h-auto lg:flex-1 lg:shrink lg:bg-transparent lg:pt-0"
       style={{ "--fit": `calc((100vw - 1.5rem) * ${doc.h / doc.w} + 0.75rem)` } as CSSProperties}
     >
       <div className="absolute inset-x-3 top-0 bottom-12 flex items-center justify-center [container-type:size] sm:inset-x-5">
@@ -182,10 +187,22 @@ export function Canvas() {
               </g>
             )}
             <g data-sheet="">
-              {doc.nodes.map((node) => (
-                <NodeView key={node.id} node={node} seen={shown} />
-              ))}
+              {doc.nodes.map((node) => {
+                const rig = inRig.get(node.id);
+                if (!rig) return <NodeView key={node.id} node={node} seen={shown} />;
+                return (
+                  <Fragment key={node.id}>
+                    <g opacity={0}>
+                      <NodeView node={node} seen={shown} />
+                    </g>
+                    {rig.root === node.id && (
+                      <RigLayer rig={rig} root={node} at={editing.seen(node)} t={editing.clock} />
+                    )}
+                  </Fragment>
+                );
+              })}
             </g>
+            {!editing.playing && <Joins unit={unit} />}
             {trail && (
               <g transform={trail.within} pointerEvents="none">
                 <path
@@ -236,17 +253,28 @@ export function Canvas() {
             )}
             {tool === "select" &&
               !shaping &&
-              selection.map((id) => (
-                <Outline
-                  key={id}
-                  svg={svg}
-                  id={id}
-                  doc={doc}
-                  unit={unit}
-                  handles={id === single}
-                  onGrab={gestures.grab}
-                />
-              ))}
+              // while it plays, a drawing that bends is not boxed where it stood still
+              selection
+                .filter((id) => !inRig.has(id))
+                .map((id) => (
+                  <Outline
+                    key={id}
+                    svg={svg}
+                    id={id}
+                    doc={doc}
+                    unit={unit}
+                    handles={id === single}
+                    onGrab={gestures.grab}
+                  />
+                ))}
+            {single &&
+              !editing.playing &&
+              !editing.hanging &&
+              (() => {
+                const node = doc.nodes.find((one) => one.id === single);
+                return node?.bend ? <BendHandles svg={svg} node={node} unit={unit} /> : null;
+              })()}
+            {editing.hanging && <HangPicker svg={svg} unit={unit} />}
             {shaping && (
               <Shaper
                 svg={svg}
@@ -409,6 +437,25 @@ export function Canvas() {
               className="h-6 shrink-0 rounded-full px-2.5 font-medium transition-colors hover:bg-sunk"
             >
               Done
+            </button>
+          </div>
+        )}
+        {editing.hanging && (
+          <div
+            data-hanging=""
+            className="absolute top-2.5 left-0 z-10 flex max-w-full items-center gap-2.5 rounded-full bg-surface/90 py-1 pr-1 pl-3 text-xs shadow-[0_0_0_1px_var(--line),0_2px_8px_-2px_rgb(0_0_0/0.12)] backdrop-blur-sm"
+          >
+            <span className="size-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+            <span className="font-medium whitespace-nowrap">
+              Hang {find(doc.nodes, editing.hanging)?.name ?? "it"} on…
+            </span>
+            <span className="hidden truncate text-muted sm:inline">Click the drawing it should move with</span>
+            <button
+              type="button"
+              onClick={() => editing.setHanging(null)}
+              className="h-6 shrink-0 rounded-full px-2.5 font-medium transition-colors hover:bg-sunk"
+            >
+              Cancel
             </button>
           </div>
         )}

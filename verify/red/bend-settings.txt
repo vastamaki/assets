@@ -1,0 +1,43 @@
+# made by 100x verify mutate
+# command: bun test src/doc/bend.test.ts -t 'how much and how fast'
+# defect: src/doc/bend.ts:89 word: "top" becomes "trail"
+# exit: 1
+# digest: 809f0b77983b6abb
+FAIL  bend-settings. a planted defect made the check fail at src/doc/bend.ts:89: word: "top" becomes "trail" (exit 1)
+bun test v1.4.5 (a7733435c)
+
+src/doc/bend.test.ts:
+205 |     const shapes = readMarkup(spec.svg, { step: rig.step });
+206 |     const part: CompiledPart = { spec, shapes };
+207 |     if (spec.spine) {
+208 |       const { from, to } = spec.spine;
+209 |       const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+210 |       if (!(length > 0)) throw new Error(`rig ${rig.id}: part ${spec.id} has a spine of no length`);
+                                                                                                        ^
+error: rig a: part a has a spine of no length
+      at <anonymous> (<project>/src/rig/rig.ts:210:99)
+      at map (1:11)
+      at compile (<project>/src/rig/rig.ts:203:27)
+      at pose (<project>/src/rig/rig.ts:376:28)
+      at <anonymous> (<project>/src/doc/bend.test.ts:213:22)
+(fail) how much and how fast > a resized drawing bends in proportion: its rig is the unscaled one, scaled [1.57ms]
+205 |     const shapes = readMarkup(spec.svg, { step: rig.step });
+206 |     const part: CompiledPart = { spec, shapes };
+207 |     if (spec.spine) {
+208 |       const { from, to } = spec.spine;
+209 |       const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+210 |       if (!(length > 0)) throw new Error(`rig ${rig.id}: part ${spec.id} has a spine of no length`);
+                                                                                                        ^
+error: rig body: part body has a spine of no length
+      at <anonymous> (<project>/src/rig/rig.ts:210:99)
+      at map (1:11)
+      at compile (<project>/src/rig/rig.ts:203:27)
+      at pose (<project>/src/rig/rig.ts:376:28)
+      at <anonymous> (<project>/src/doc/bend.test.ts:225:18)
+(fail) how much and how fast > a hung drawing half the size of its body is drawn at half size in the rig [0.49ms]
+
+ 1 pass
+ 19 filtered out
+ 2 fail
+ 5 expect() calls
+Ran 3 tests across 1 file. [9.00ms]

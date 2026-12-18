@@ -10,6 +10,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@vastamaki/assets/assets.css": root("../assets.css"),
+      "@vastamaki/assets/react": root("../src/react/index.ts"),
       "@vastamaki/assets": root("../src/index.ts"),
       "@": root("./src"),
     },

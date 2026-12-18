@@ -18,14 +18,22 @@ export function App() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [editing]);
+  // older links: the rig editor and the Rigs page are now the editor and the library
+  useEffect(() => {
+    const old = /^\/edit\/rig(?:\?from=([^&]+))?/.exec(route);
+    const to = old ? `#/edit${old[1] ? `?rig=${old[1]}` : ""}` : route.startsWith("/rigs") ? "#/" : null;
+    if (!to) return;
+    history.replaceState(null, "", `${location.pathname}${location.search}${to}`);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  }, [route]);
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-6 border-b border-line bg-bg/85 px-5 backdrop-blur-md sm:px-8">
+      <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-line bg-bg/85 px-4 backdrop-blur-md sm:gap-6 sm:px-8">
         <a href="#/" className="group flex items-center gap-2.5 font-display text-xl font-extrabold tracking-tight">
           <Logo className="size-7 -rotate-6" />
-          assets
+          <span className="max-[400px]:sr-only">assets</span>
         </a>
-        <nav className="flex items-center gap-1 text-sm" aria-label="Main">
+        <nav className="flex items-center gap-0.5 text-sm sm:gap-1" aria-label="Main">
           <NavLink href="#/" current={!editing}>
             Library
           </NavLink>
@@ -40,12 +48,12 @@ export function App() {
           <a href={REPO} className="hidden rounded-full px-3 py-1.5 text-sm text-muted hover:text-ink sm:block">
             GitHub
           </a>
-          <IconButton label={dark ? "Switch to light" : "Switch to dark"} onClick={toggleDark}>
+          <IconButton label={dark ? "Switch to light" : "Switch to dark"} onClick={toggleDark} className="size-11">
             {dark ? <HugeiconsIcon icon={Sun03Icon} /> : <HugeiconsIcon icon={Moon02Icon} />}
           </IconButton>
         </div>
       </header>
-      {editing ? (
+      {route.startsWith("/edit/rig") || route.startsWith("/rigs") ? null : editing ? (
         <Editor start={route.slice("/edit".length).replace(/^\//, "")} />
       ) : (
         <Library route={route} dark={dark} />
@@ -59,7 +67,7 @@ function NavLink({ href, current, children }: { href: string; current: boolean; 
     <a
       href={href}
       aria-current={current ? "page" : undefined}
-      className="rounded-full px-3 py-1.5 text-muted transition-colors hover:text-ink aria-[current]:bg-sunk aria-[current]:text-ink"
+      className="inline-flex min-h-11 items-center rounded-full px-2.5 text-muted transition-colors sm:px-3 hover:text-ink aria-[current]:bg-sunk aria-[current]:text-ink"
     >
       {children}
     </a>

@@ -5,12 +5,14 @@ import {
   GroupItemsIcon,
   LayerBringToFrontIcon,
   LayerSendToBackIcon,
+  Link01Icon,
   PenTool03Icon,
   ScissorIcon,
   UngroupItemsIcon,
+  Unlink01Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { find, type Node, shaded, shadowsOf } from "@vastamaki/assets";
+import { bendable, find, type Node, shaded, shadowsOf, unhang } from "@vastamaki/assets";
 import type { ReactNode } from "react";
 import { changeAll } from "./actions";
 import { useEditing } from "./context";
@@ -312,6 +314,23 @@ export function Side() {
               <HugeiconsIcon icon={PenTool03Icon} />
             </ActionButton>
           )}
+          {one &&
+            bendable(doc, node) &&
+            (() => {
+              const on = node.bend?.hang ? doc.nodes.find((each) => each.id === node.bend?.hang?.on) : undefined;
+              return on ? (
+                <ActionButton label={`Let go of ${on.name}`} onClick={() => editing.set(unhang(doc, node.id))}>
+                  <HugeiconsIcon icon={Unlink01Icon} />
+                </ActionButton>
+              ) : (
+                <ActionButton
+                  label={editing.hanging === node.id ? "Now click what it hangs on…" : "Hang on another drawing"}
+                  onClick={() => editing.setHanging(editing.hanging === node.id ? null : node.id)}
+                >
+                  <HugeiconsIcon icon={Link01Icon} />
+                </ActionButton>
+              );
+            })()}
           {one && node.kind === "kit" && (
             <ActionButton label="Break into parts to edit" onClick={actions.remix}>
               <HugeiconsIcon icon={ScissorIcon} />

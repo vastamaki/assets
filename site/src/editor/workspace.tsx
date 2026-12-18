@@ -6,6 +6,7 @@ import {
   find,
   type GroupNode,
   groundOf,
+  hungPose,
   moved,
   type Node,
   newId,
@@ -13,10 +14,11 @@ import {
   type Pose,
   poseAt,
   poseOn,
+  settle,
   stepPosed,
   still,
 } from "@vastamaki/assets";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useDone, useEvent } from "@/lib/hooks";
 import { addNodes, selectionActions } from "./actions";
 import { AssetMenu } from "./asset-menu";
@@ -71,7 +73,21 @@ export function Workspace({
   onRemove: (id: string) => void;
 }) {
   const history = useHistory(saved.doc);
-  const { doc, set } = history;
+  const { doc } = history;
+  // every change keeps hanging drawings on what they hang off
+  const latest = useRef(doc);
+  latest.current = doc;
+  // the drawing as the last change left it, ahead of the next render: two changes in one click
+  // build on each other instead of the second undoing the first
+  const set = useCallback(
+    (next: Doc, moving?: boolean) => {
+      const settled = settle(latest.current, next);
+      latest.current = settled;
+      history.set(settled, moving);
+    },
+    [history.set],
+  );
+  const [hanging, setHanging] = useState<string | null>(null);
   const [selection, setSelection] = useState<string[]>([]);
   const [scope, setScope] = useState<string | null>(null);
   const [shaping, setShapingId] = useState<string | null>(null);
@@ -103,6 +119,10 @@ export function Workspace({
   const step = !playing && posing && only?.id === posing.id && only.keys[posing.index] ? posing.index : null;
 
   const seen = useEvent((node: Node): Pose => {
+    // a drawing that hangs off another is wherever that one is
+    const hang = node.bend?.hang;
+    const parent = hang ? doc.nodes.find((one) => one.id === hang.on) : undefined;
+    if (hang && parent && doc.nodes.includes(node)) return hungPose(node, hang, seen(parent));
     if (playing) return poseOn(node, time);
     const key = step !== null && node.id === posing?.id ? node.keys[step] : undefined;
     return key ?? poseAt(node, 0);
@@ -111,11 +131,17 @@ export function Workspace({
     (node: Node, patch: Partial<Pose>): Node =>
       step !== null && node.id === posing?.id ? stepPosed(node, step, patch) : moved(node, seen(node), patch),
   );
-  const edit: Editing["edit"] = useEvent((id, to, moving) => set({ ...doc, nodes: change(doc.nodes, id, to) }, moving));
+  const edit: Editing["edit"] = useEvent((id, to, moving) => {
+    const now = latest.current;
+    set({ ...now, nodes: change(now.nodes, id, to) }, moving);
+  });
   const pose: Editing["pose"] = useEvent((id, patch, moving) => edit(id, (node) => reposed(node, patch), moving));
 
   const state: Omit<Editing, "actions"> = {
     ...history,
+    set,
+    hanging,
+    setHanging,
     edit,
     pose,
     seen,
@@ -149,6 +175,15 @@ export function Workspace({
   };
   const editing: Editing = { ...state, actions: selectionActions(state) };
 
+  // on a small screen, choosing something brings its moves back up under the sheet
+  const scroller = useRef<HTMLDivElement>(null);
+  const chosen = selection.join(" ");
+  useEffect(() => {
+    const box = scroller.current;
+    if (!chosen || !box || window.matchMedia("(min-width: 1024px)").matches) return;
+    if (box.scrollTop > 0) box.scrollTo({ top: 0, behavior: "smooth" });
+  }, [chosen]);
+
   useShortcuts(editing, () => {
     saveSvg(doc);
     setDone("Saved");
@@ -174,7 +209,7 @@ export function Workspace({
 
   return (
     <EditingContext.Provider value={editing}>
-      <main className="flex min-h-0 flex-1 flex-col lg:h-[calc(100dvh-3.5rem)] lg:flex-none">
+      <main className="flex h-[calc(100dvh-3.5rem)] min-h-0 flex-none flex-col">
         <div className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-line px-2 py-1.5">
           <div className="min-w-0 lg:w-[248px] lg:shrink-0">
             <AssetMenu
@@ -193,21 +228,25 @@ export function Workspace({
           </div>
         </div>
 
-        <div className="grid min-h-0 flex-1 lg:grid-cols-[264px_minmax(0,1fr)_288px] lg:grid-rows-[minmax(0,1fr)]">
+        {/* below 1024 wide one column scrolls under the sheet, which stays in view */}
+        <div
+          ref={scroller}
+          className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain short:grid short:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] short:content-start lg:grid lg:grid-cols-[264px_minmax(0,1fr)_288px] lg:grid-rows-[minmax(0,1fr)] lg:overflow-visible"
+        >
           <aside
-            className="flex max-h-[28rem] min-h-0 flex-col border-t border-line lg:max-h-none lg:border-t-0 lg:border-r"
+            className="flex max-h-[28rem] min-h-0 shrink-0 flex-col short:col-start-2 short:h-80 border-t border-line lg:max-h-none lg:shrink lg:border-t-0 lg:border-r"
             aria-label="What to add, and the parts of this asset"
           >
             <Tray onShape={addShape} onBorrow={addPiece} />
           </aside>
 
-          <section className="order-first flex min-w-0 flex-col pt-4 lg:order-none" aria-label="Drawing">
+          <section className="contents min-w-0 lg:flex lg:flex-col lg:pt-4" aria-label="Drawing">
             <Canvas />
             <Motion />
           </section>
 
           <aside
-            className="min-h-0 overflow-y-auto border-t border-line p-5 lg:border-t-0 lg:border-l"
+            className="min-h-0 shrink-0 border-t border-line p-5 short:col-start-2 short:min-h-fit lg:shrink lg:overflow-y-auto lg:border-t-0 lg:border-l"
             aria-label="What is chosen"
           >
             <Side />

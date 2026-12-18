@@ -1,0 +1,37 @@
+# made by 100x verify mutate
+# command: bun test src/rig/rig.test.ts -t "simplify keeps|still svg files"
+# defect: src/rig/output.ts:23 condition: !(tolerance > 0) || n < 3 becomes false
+# exit: 1
+# digest: 18e21a4c739cd7d4
+FAIL  still-simplify. a planted defect made the check fail at src/rig/output.ts:23: condition: !(tolerance > 0) || n < 3 becomes false (exit 1)
+bun test v1.4.5 (a7733435c)
+
+src/rig/rig.test.ts:
+505 |     expect(kept.slice(0, 2)).toEqual([0, 0]);
+506 |     expect(kept.slice(-2)).toEqual([6, 0]);
+507 |     expect(kept).toEqual([0, 0, 2, 0, 3, 2, 4, 0, 6, 0]);
+508 |     expect(simplify(line, 0)).toEqual(line);
+509 |     // a tolerance of 0 leaves every point, even ones in a straight line
+510 |     expect(simplify([0, 0, 1, 0, 2, 0, 3, 0], 0)).toEqual([0, 0, 1, 0, 2, 0, 3, 0]);
+                                                        ^
+error: expect(received).toEqual(expected)
+
+@@ -3,6 +3,2 @@
+    0,
+-   1,
+-   0,
+-   2,
+-   0,
+    3,
+
+- Expected  - 4
++ Received  + 0
+
+      at <anonymous> (<project>/src/rig/rig.test.ts:510:51)
+(fail) output > simplify keeps the ends and every point that strays more than the tolerance [0.24ms]
+
+ 1 pass
+ 32 filtered out
+ 1 fail
+ 23 expect() calls
+Ran 2 tests across 1 file. [876.00ms]

@@ -1,9 +1,21 @@
-import { type Asset, blank, byId, type Doc, newId } from "@vastamaki/assets";
+import {
+  type Asset,
+  blank,
+  byId,
+  type Doc,
+  docFromRig,
+  newId,
+  type Rig,
+  renamedAssets,
+  rigById,
+} from "@vastamaki/assets";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fromLink, fromPiece, loadDocs, openId, type SavedDoc, saveDocs, setOpenId } from "./store";
 import { Workspace } from "./workspace";
 
-function parseStart(start: string): { piece: string } | { link: string } | null {
+function parseStart(start: string): { piece: string } | { rig: string } | { link: string } | null {
+  const rig = /^\?rig=(.+)$/.exec(start)?.[1];
+  if (rig) return { rig: renamedAssets[rig] ?? rig };
   const piece = /^\?(?:remix|add)=(.+)$/.exec(start)?.[1];
   if (piece) return { piece };
   return start && !start.startsWith("?") ? { link: start } : null;
@@ -50,7 +62,12 @@ export function Editor({ start }: { start: string }) {
       history.replaceState(null, "", `${location.pathname}${location.search}#/edit`);
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     };
-    if ("piece" in request) {
+    if ("rig" in request) {
+      const rig = (rigById as Record<string, Rig | undefined>)[request.rig];
+      // a rig that is not in the kit (an old or mistyped link) opens nothing new
+      if (rig) adopt(docFromRig(rig));
+      clean();
+    } else if ("piece" in request) {
       const asset = (byId as Record<string, Asset | undefined>)[request.piece];
       adopt(asset ? fromPiece(asset) : blank());
       clean();

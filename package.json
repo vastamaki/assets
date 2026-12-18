@@ -1,6 +1,6 @@
 {
   "name": "@vastamaki/assets",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Hand-drawn SVG pieces, their palette and their animations.",
   "license": "MIT",
   "type": "module",
@@ -10,13 +10,17 @@
   "exports": {
     ".": "./src/index.ts",
     "./react": "./src/react/index.ts",
+    "./rig": "./src/rig/index.ts",
+    "./palette": "./src/palette.ts",
+    "./palette.json": "./palette.json",
     "./assets.css": "./assets.css",
     "./svg/*": "./svg/*"
   },
   "files": [
     "src",
     "svg",
-    "assets.css"
+    "assets.css",
+    "palette.json"
   ],
   "scripts": {
     "generate": "bun run scripts/generate.tsx",

@@ -16,8 +16,10 @@
     "paths": {
       "@/*": ["./src/*"],
       "@vastamaki/assets": ["../src/index.ts"],
-      "@vastamaki/assets/assets.css": ["../assets.css"]
+      "@vastamaki/assets/assets.css": ["../assets.css"],
+      "@vastamaki/assets/react": ["../src/react/index.ts"]
     }
   },
-  "include": ["src", "vite.config.ts"]
+  "include": ["src", "vite.config.ts"],
+  "exclude": ["src/**/*.test.ts"]
 }

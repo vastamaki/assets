@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "name": "Fish from scratch",
+  "w": 200,
+  "h": 150,
+  "ground": "paper",
+  "dark": false,
+  "duration": 4,
+  "shadow": true,
+  "nodes": [
+    {
+      "x": 100,
+      "y": 105,
+      "rotate": 0,
+      "scale": 1,
+      "opacity": 1,
+      "fill": "paper",
+      "stroke": "ink",
+      "width": 2,
+      "kind": "ellipse",
+      "name": "Oval",
+      "rx": 30,
+      "ry": 15,
+      "id": "nmxskxxih1",
+      "keys": [],
+      "bend": { "move": "swim" }
+    },
+    {
+      "x": 60,
+      "y": 100,
+      "rotate": 0,
+      "scale": 1,
+      "opacity": 1,
+      "fill": "paper",
+      "stroke": "ink",
+      "width": 2,
+      "kind": "path",
+      "name": "Triangle",
+      "points": [
+        { "x": 0, "y": -20, "ax": 0, "ay": 0, "bx": 0, "by": 0 },
+        { "x": 20, "y": 20, "ax": 0, "ay": 0, "bx": 0, "by": 0 },
+        { "x": -20, "y": 20, "ax": 0, "ay": 0, "bx": 0, "by": 0 }
+      ],
+      "closed": true,
+      "id": "nmxsky1d62",
+      "keys": [],
+      "bend": {
+        "hang": { "on": "nmxskxxih1", "at": [-20, -5], "origin": [20, 0], "angle": 0 },
+        "move": "trail",
+        "from": "right"
+      }
+    }
+  ]
+}

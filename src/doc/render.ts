@@ -208,6 +208,17 @@ function bodyOf(doc: Doc, animate: boolean, jsx: boolean): string[] {
   ].filter(Boolean);
 }
 
+/** A node drawn in its own units: no place, turn, size, fade, stops or move. What a bend works on. */
+export function localMarkup(node: Node): string {
+  if (node.kind === "raw" && !node.attrs) return node.markup;
+  const { motion: _, ...plain } = node;
+  return nodeMarkup(
+    { ...plain, x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, keys: [], hidden: false } as Node,
+    false,
+    false,
+  );
+}
+
 export function docBody(doc: Doc, animate = true): string {
   return bodyOf(doc, animate, false).join("\n");
 }

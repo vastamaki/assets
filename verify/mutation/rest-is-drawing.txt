@@ -1,0 +1,93 @@
+$ bun test src/rig/rig.test.ts -t "at rest"
+mutate rest-is-drawing
+files src/rig/markup.ts, src/rig/path.ts, src/rig/rig.ts
+planted 40 of 1814 possible edits (sampled, seed 1, at most 40).
+killed    6. The check failed on a planted defect.
+survived  34. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     6 of 40 caught of the defects that ran, 15%.
+
+survivors. Each is a defect the check did not notice.
+  src/rig/markup.ts:93  word: "lineCap" becomes "nonzero"
+  src/rig/markup.ts:94  word: "lineJoin" becomes "square"
+  src/rig/markup.ts:109  word: "y" becomes "butt"
+  src/rig/markup.ts:109  word: "height" becomes "bevel"
+  src/rig/markup.ts:112  arithmetic: / becomes *
+  src/rig/markup.ts:121  word: "polygon" becomes "square"
+  src/rig/markup.ts:133  word: "polyline" becomes "miter"
+  src/rig/markup.ts:167  word: "svg" becomes "bevel"
+  src/rig/markup.ts:167  word: "svg" becomes "nonzero"
+  src/rig/path.ts:24  number: 0 becomes 1
+  src/rig/path.ts:28  arithmetic: + becomes -
+  src/rig/path.ts:49  word: "translate" becomes "skewY"
+  src/rig/path.ts:55  word: "rotate" becomes "skewY"
+  src/rig/path.ts:60  number: 1 becomes 0
+  src/rig/path.ts:64  number: 0 becomes 1
+  src/rig/path.ts:98  word: "l" becomes "scale"
+  src/rig/path.ts:197  compare: === becomes !==
+  src/rig/path.ts:202  arithmetic: / becomes *
+  src/rig/path.ts:211  arithmetic: * becomes /
+  src/rig/path.ts:217  arithmetic: * becomes /
+  src/rig/path.ts:217  arithmetic: * becomes /
+  src/rig/path.ts:226  arithmetic: * becomes /
+  src/rig/path.ts:234  arithmetic: * becomes /
+  src/rig/path.ts:278  number: 0 becomes 1
+  src/rig/path.ts:285  number: 1 becomes 0
+  src/rig/path.ts:301  number: 4 becomes 5
+  src/rig/rig.ts:36  word: "follow" becomes "visiting"
+  src/rig/rig.ts:201  throw: throw new Error(`rig ${rig.id}: joints go round in a loop at ${part.spec.id}`); becomes return part;
+  src/rig/rig.ts:237  number: 0 becomes 1
+  src/rig/rig.ts:241  arithmetic: * becomes /
+  src/rig/rig.ts:271  number: 0 becomes 1
+  src/rig/rig.ts:349  condition: motion.kind === "flap" becomes false
+  src/rig/rig.ts:391  compare: < becomes <=
+  src/rig/rig.ts:393  number: 0 becomes 1
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  src/rig/markup.ts:93  word: "lineCap" becomes "nonzero"
+  survived  src/rig/markup.ts:94  word: "lineJoin" becomes "square"
+  survived  src/rig/markup.ts:109  word: "y" becomes "butt"
+  survived  src/rig/markup.ts:109  word: "height" becomes "bevel"
+  survived  src/rig/markup.ts:112  arithmetic: / becomes *
+  survived  src/rig/markup.ts:121  word: "polygon" becomes "square"
+  survived  src/rig/markup.ts:133  word: "polyline" becomes "miter"
+  killed    src/rig/markup.ts:165  word: "g" becomes "butt". exit 1
+  survived  src/rig/markup.ts:167  word: "svg" becomes "bevel"
+  survived  src/rig/markup.ts:167  word: "svg" becomes "nonzero"
+  killed    src/rig/path.ts:23  number: 0 becomes 1. exit 1
+  killed    src/rig/path.ts:23  number: 0 becomes 1. exit 1
+  survived  src/rig/path.ts:24  number: 0 becomes 1
+  killed    src/rig/path.ts:28  number: 3 becomes 4. exit 1
+  survived  src/rig/path.ts:28  arithmetic: + becomes -
+  killed    src/rig/path.ts:43  condition: !source becomes true. exit 1
+  survived  src/rig/path.ts:49  word: "translate" becomes "skewY"
+  survived  src/rig/path.ts:55  word: "rotate" becomes "skewY"
+  survived  src/rig/path.ts:60  number: 1 becomes 0
+  survived  src/rig/path.ts:64  number: 0 becomes 1
+  survived  src/rig/path.ts:98  word: "l" becomes "scale"
+  survived  src/rig/path.ts:197  compare: === becomes !==
+  survived  src/rig/path.ts:202  arithmetic: / becomes *
+  survived  src/rig/path.ts:211  arithmetic: * becomes /
+  survived  src/rig/path.ts:217  arithmetic: * becomes /
+  survived  src/rig/path.ts:217  arithmetic: * becomes /
+  survived  src/rig/path.ts:226  arithmetic: * becomes /
+  survived  src/rig/path.ts:234  arithmetic: * becomes /
+  survived  src/rig/path.ts:278  number: 0 becomes 1
+  survived  src/rig/path.ts:285  number: 1 becomes 0
+  survived  src/rig/path.ts:301  number: 4 becomes 5
+  survived  src/rig/rig.ts:36  word: "follow" becomes "visiting"
+  survived  src/rig/rig.ts:201  throw: throw new Error(`rig ${rig.id}: joints go round in a loop at ${part.spec.id}`); becomes return part;
+  killed    src/rig/rig.ts:206  condition: !found becomes true. exit 1
+  survived  src/rig/rig.ts:237  number: 0 becomes 1
+  survived  src/rig/rig.ts:241  arithmetic: * becomes /
+  survived  src/rig/rig.ts:271  number: 0 becomes 1
+  survived  src/rig/rig.ts:349  condition: motion.kind === "flap" becomes false
+  survived  src/rig/rig.ts:391  compare: < becomes <=
+  survived  src/rig/rig.ts:393  number: 0 becomes 1

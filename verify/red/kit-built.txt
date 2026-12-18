@@ -1,0 +1,35 @@
+# made by 100x verify mutate
+# command: bun test src/rig/rig.test.ts -t "the kit"
+# defect: src/react/rigged.tsx:109 word: "minnow" becomes "react"
+# exit: 1
+# digest: 94a37a0bb5599bd3
+FAIL  kit-built. a planted defect made the check fail at src/react/rigged.tsx:109: word: "minnow" becomes "react" (exit 1)
+bun test v1.4.5 (a7733435c)
+
+src/rig/rig.test.ts:
+586 |       expect(toSvg(asset as Asset, { palette: "dark" })).not.toContain("var(");
+587 |     }
+588 |   });
+589 | 
+590 |   test("the generated rigs are the drawings as they are now", () => {
+591 |     expect(JSON.parse(JSON.stringify(builtRigs()))).toEqual(JSON.parse(JSON.stringify(rigs)));
+                                                          ^
+error: expect(received).toEqual(expected)
+
+@@ -751,3 +751,3 @@
+          },
+-         "svg": "<g transform="scale(1 0.74)"><path... (1254 bytes truncated) ...<ellipse cx="20.2" cy="5" rx="1.5" ry="1.1"/></g></g>",
++         "svg": "<g transform="scale(1 0.74)"><path... (1254 bytes truncated) ...<ellipse cx="20.2" cy="5" rx="1.5" ry="1.1"/></g><path d="M25.4-1.6Q27.6-3.2 27.2-5M25.4 1.6Q27.6 3.2 27.2 5" fill="none" stroke="var(--a-ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8"/></g>",
+        },
+
+- Expected  - 1
++ Received  + 1
+
+      at <anonymous> (<project>/src/rig/rig.test.ts:591:53)
+(fail) the kit > the generated rigs are the drawings as they are now [6.82ms]
+
+ 3 pass
+ 30 filtered out
+ 1 fail
+ 121 expect() calls
+Ran 4 tests across 1 file. [34.00ms]

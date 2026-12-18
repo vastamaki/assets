@@ -1,0 +1,27 @@
+# made by 100x verify mutate
+# command: bun test src/rig/rig.test.ts -t "same pose at the same time"
+# defect: src/rig/rig.ts:306 condition: !spine || !bent becomes false
+# exit: 1
+# digest: c2609856c88a66e8
+FAIL  same-pose. a planted defect made the check fail at src/rig/rig.ts:306: condition: !spine || !bent becomes false (exit 1)
+bun test v1.4.5 (a7733435c)
+
+src/rig/rig.test.ts:
+302 | 
+303 | /** A point of a part's drawing, bent: in the part's own units. Also the turn of the spine there. */
+304 | function bendPoint(part: CompiledPart, bent: Bent | undefined, x: number, y: number): [number, number, number] {
+305 |   const spine = part.spine;
+306 |   if (false) return [x, y, 0];
+307 |   const dx = x - spine.from[0];
+                       ^
+TypeError: undefined is not an object (evaluating 'spine.from')
+      at bendPoint (<project>/src/rig/rig.ts:307:18)
+      at pose (<project>/src/rig/rig.ts:355:31)
+      at <anonymous> (<project>/src/rig/rig.test.ts:220:34)
+(fail) a rig > is the same pose at the same time, however it got there [46.36ms]
+
+ 0 pass
+ 28 filtered out
+ 1 fail
+ 70 expect() calls
+Ran 1 test across 1 file. [66.00ms]

@@ -1,0 +1,29 @@
+# made by 100x verify mutate
+# command: bun test src/rig/rig.test.ts -t "keeps every joint attached"
+# defect: src/rig/rig.ts:174 number: 0 becomes 1
+# exit: 1
+# digest: e2ac1bc33660b66c
+FAIL  joints-attached. a planted defect made the check fail at src/rig/rig.ts:174: number: 0 becomes 1 (exit 1)
+bun test v1.4.5 (a7733435c)
+
+src/rig/rig.test.ts:
+296 |           for (const amount of [1, 2.5]) {
+297 |             const posed = pose(both, t, { amount, curl: 40 });
+298 |             const onParent = dotOf(posed, joint.parent);
+299 |             const onChild = dotOf(posed, part.id);
+300 |             const frame = posed.frames[part.id];
+301 |             expect(Math.hypot(onParent[0] - onChild[0], onParent[1] - onChild[1])).toBeLessThan(1e-6);
+                                                                                         ^
+error: expect(received).toBeLessThan(expected)
+
+Expected: < 0.000001
+Received: 25.51672570193643
+
+      at <anonymous> (<project>/src/rig/rig.test.ts:301:84)
+(fail) a rig > keeps every joint attached, however hard it bends [2.31ms]
+
+ 0 pass
+ 28 filtered out
+ 1 fail
+ 1 expect() calls
+Ran 1 test across 1 file. [22.00ms]

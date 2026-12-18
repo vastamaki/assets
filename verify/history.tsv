@@ -1,0 +1,131 @@
+ts	id	event	commit	hash	note	result
+2026-12-18T04:12:29Z	same-pose	add	16b23d0	0a9d01b820111d2f	pose(rig, t) is a pure function: the same rig at the same t gives the same pose, however it was reached	unchecked
+2026-12-18T04:12:29Z	rest-is-drawing	add	16b23d0	aa901621de0dbee7	at amount 0 every point of every part equals its unbent drawing placed by its joints, and renders the same as the plain SVG	unchecked
+2026-12-18T04:12:29Z	joints-attached	add	16b23d0	0a9d01b820111d2f	a child's joint origin sits on the parent's bent drawing at the joint point, at any time, amount and curl	unchecked
+2026-12-18T04:12:29Z	finite-pose	add	16b23d0	0a9d01b820111d2f	every posed point is finite for any finite t, including large and negative t	unchecked
+2026-12-18T04:12:29Z	motions-as-declared	add	16b23d0	0a9d01b820111d2f	wave grows to the tip and keeps spine length; follow equals parent angle a delay ago; flap rotates about the joint; mirror mirrors motion	unchecked
+2026-12-18T04:12:29Z	path-parse	add	16b23d0	3bbea017b5f4baa2	path data in absolute and relative form, with arcs and compact flags, flattens to the same points; transforms compose like SVG	unchecked
+2026-12-18T04:12:30Z	same-pose	run	16b23d0	0a9d01b820111d2f	exit 0, 0.1 s	holds
+2026-12-18T04:12:30Z	rest-is-drawing	run	16b23d0	aa901621de0dbee7	exit 0, 1.4 s	holds
+2026-12-18T04:12:31Z	joints-attached	run	16b23d0	0a9d01b820111d2f	exit 0, 0.1 s	holds
+2026-12-18T04:12:31Z	finite-pose	run	16b23d0	0a9d01b820111d2f	exit 0, 0.1 s	holds
+2026-12-18T04:12:31Z	motions-as-declared	run	16b23d0	0a9d01b820111d2f	exit 0, 0.1 s	holds
+2026-12-18T04:12:31Z	path-parse	run	16b23d0	3bbea017b5f4baa2	exit 0, 0.1 s	holds
+2026-12-18T04:12:35Z	same-pose	mutate	16b23d0	0a9d01b820111d2f	killed 2, survived 23, invalid 0. 25 planted of 571 possible, seed 1. Report in verify/mutation/same-pose.txt	killed 2 of 25
+2026-12-18T04:12:49Z	rest-is-drawing	mutate	16b23d0	aa901621de0dbee7	killed 2, survived 23, invalid 0. 25 planted of 1814 possible, seed 1. Report in verify/mutation/rest-is-drawing.txt	killed 2 of 25
+2026-12-18T04:12:50Z	joints-attached	mutate	16b23d0	0a9d01b820111d2f	killed 8, survived 17, invalid 0. 25 planted of 571 possible, seed 1. Report in verify/mutation/joints-attached.txt	killed 8 of 25
+2026-12-18T04:12:51Z	finite-pose	mutate	16b23d0	0a9d01b820111d2f	killed 2, survived 23, invalid 0. 25 planted of 571 possible, seed 1. Report in verify/mutation/finite-pose.txt	killed 2 of 25
+2026-12-18T04:12:52Z	motions-as-declared	mutate	16b23d0	0a9d01b820111d2f	killed 5, survived 20, invalid 0. 25 planted of 571 possible, seed 1. Report in verify/mutation/motions-as-declared.txt	killed 5 of 25
+2026-12-18T04:12:53Z	path-parse	mutate	16b23d0	3bbea017b5f4baa2	killed 9, survived 16, invalid 0. 25 planted of 1243 possible, seed 1. Report in verify/mutation/path-parse.txt	killed 9 of 25
+2026-12-18T04:13:35Z	markup-as-svg	add	16b23d0	3bbea017b5f4baa2	the markup reader draws every shape, path command, transform and paint the same as an SVG renderer, within 1% of painted pixels	unchecked
+2026-12-18T04:13:37Z	markup-as-svg	mutate	16b23d0	3bbea017b5f4baa2	killed 14, survived 16, invalid 0. 30 planted of 1243 possible, seed 1. Report in verify/mutation/markup-as-svg.txt	killed 14 of 30
+2026-12-18T04:14:38Z	markup-as-svg	mutate	16b23d0	3bbea017b5f4baa2	killed 27, survived 13, invalid 0. 40 planted of 1243 possible, seed 1. Report in verify/mutation/markup-as-svg.txt	killed 27 of 40
+2026-12-18T04:15:39Z	markup-as-svg	mutate	16b23d0	3bbea017b5f4baa2	killed 31, survived 9, invalid 0. 40 planted of 1243 possible, seed 1. Report in verify/mutation/markup-as-svg.txt	killed 31 of 40
+2026-12-18T04:16:00Z	same-pose	mutate	16b23d0	0a9d01b820111d2f	killed 3, survived 37, invalid 0. 40 planted of 571 possible, seed 1. Report in verify/mutation/same-pose.txt	killed 3 of 40
+2026-12-18T04:16:15Z	rest-is-drawing	mutate	16b23d0	aa901621de0dbee7	killed 6, survived 34, invalid 0. 40 planted of 1814 possible, seed 1. Report in verify/mutation/rest-is-drawing.txt	killed 6 of 40
+2026-12-18T04:16:16Z	joints-attached	mutate	16b23d0	0a9d01b820111d2f	killed 13, survived 27, invalid 0. 40 planted of 571 possible, seed 1. Report in verify/mutation/joints-attached.txt	killed 13 of 40
+2026-12-18T04:16:17Z	finite-pose	mutate	16b23d0	0a9d01b820111d2f	killed 3, survived 37, invalid 0. 40 planted of 571 possible, seed 1. Report in verify/mutation/finite-pose.txt	killed 3 of 40
+2026-12-18T04:16:17Z	motions-as-declared	mutate	16b23d0	0a9d01b820111d2f	killed 9, survived 31, invalid 0. 40 planted of 571 possible, seed 1. Report in verify/mutation/motions-as-declared.txt	killed 9 of 40
+2026-12-18T04:16:18Z	path-parse	mutate	16b23d0	3bbea017b5f4baa2	killed 15, survived 25, invalid 0. 40 planted of 1243 possible, seed 1. Report in verify/mutation/path-parse.txt	killed 15 of 40
+2026-12-18T04:16:43Z	markup-as-svg	mutate	16b23d0	3bbea017b5f4baa2	killed 36, survived 4, invalid 0. 40 planted of 1243 possible, seed 1. Report in verify/mutation/markup-as-svg.txt	killed 36 of 40
+2026-12-18T04:21:29Z	same-pose	run	07e2d28	0a9d01b820111d2f	exit 0, 0.1 s	holds
+2026-12-18T04:21:29Z	rest-is-drawing	run	07e2d28	aa901621de0dbee7	exit 0, 1.2 s	holds
+2026-12-18T04:21:30Z	joints-attached	run	07e2d28	0a9d01b820111d2f	exit 0, 0.1 s	holds
+2026-12-18T04:21:30Z	finite-pose	run	07e2d28	0a9d01b820111d2f	exit 0, 0.1 s	holds
+2026-12-18T04:21:30Z	motions-as-declared	run	07e2d28	0a9d01b820111d2f	exit 0, 0 s	holds
+2026-12-18T04:21:30Z	path-parse	run	07e2d28	3bbea017b5f4baa2	exit 0, 0 s	holds
+2026-12-18T04:21:30Z	markup-as-svg	run	07e2d28	3bbea017b5f4baa2	exit 0, 1.8 s	holds
+2026-12-18T04:21:55Z	same-pose	run	f8ef9bd	0a9d01b820111d2f	exit 0, 0.1 s	holds
+2026-12-18T04:21:55Z	rest-is-drawing	run	f8ef9bd	aa901621de0dbee7	exit 0, 1.1 s	holds
+2026-12-18T04:21:56Z	joints-attached	run	f8ef9bd	0a9d01b820111d2f	exit 0, 0.1 s	holds
+2026-12-18T04:21:56Z	finite-pose	run	f8ef9bd	0a9d01b820111d2f	exit 0, 0 s	holds
+2026-12-18T04:21:56Z	motions-as-declared	run	f8ef9bd	0a9d01b820111d2f	exit 0, 0 s	holds
+2026-12-18T04:21:56Z	path-parse	run	f8ef9bd	3bbea017b5f4baa2	exit 0, 0 s	holds
+2026-12-18T04:21:56Z	markup-as-svg	run	f8ef9bd	3bbea017b5f4baa2	exit 0, 1.8 s	holds
+2026-12-18T04:27:25Z	same-pose	run	a611bbf	9edb9bbf42658749	exit 0, 0.1 s	holds
+2026-12-18T04:27:25Z	rest-is-drawing	run	a611bbf	eea59cedcef3b702	exit 0, 0.9 s	holds
+2026-12-18T04:27:26Z	joints-attached	run	a611bbf	9edb9bbf42658749	exit 0, 0.1 s	holds
+2026-12-18T04:27:26Z	finite-pose	run	a611bbf	9edb9bbf42658749	exit 0, 0 s	holds
+2026-12-18T04:27:26Z	motions-as-declared	run	a611bbf	9edb9bbf42658749	exit 0, 0 s	holds
+2026-12-18T04:27:26Z	path-parse	run	a611bbf	877dbcc6e6664681	exit 0, 0 s	holds
+2026-12-18T04:27:26Z	markup-as-svg	run	a611bbf	877dbcc6e6664681	exit 0, 1.5 s	holds
+2026-12-18T04:34:22Z	same-pose	run	04486ae	9edb9bbf42658749	exit 0, 0.1 s	holds
+2026-12-18T04:34:22Z	rest-is-drawing	run	04486ae	eea59cedcef3b702	exit 0, 1 s	holds
+2026-12-18T04:34:23Z	joints-attached	run	04486ae	9edb9bbf42658749	exit 0, 0.1 s	holds
+2026-12-18T04:34:23Z	finite-pose	run	04486ae	9edb9bbf42658749	exit 0, 0 s	holds
+2026-12-18T04:34:23Z	motions-as-declared	run	04486ae	9edb9bbf42658749	exit 0, 0 s	holds
+2026-12-18T04:34:23Z	path-parse	run	04486ae	877dbcc6e6664681	exit 0, 0 s	holds
+2026-12-18T04:34:23Z	markup-as-svg	run	04486ae	877dbcc6e6664681	exit 0, 1.5 s	holds
+2026-12-18T04:34:29Z	same-pose	sync	04486ae	9edb9bbf42658749	read a611bbf (validation in compile, step floor, point cap, non-number t) and 04486ae (fish body wave power 2 to 1.6); check passes after both	holds
+2026-12-18T04:34:29Z	rest-is-drawing	sync	04486ae	eea59cedcef3b702	read a611bbf (validation in compile, step floor, point cap, non-number t) and 04486ae (fish body wave power 2 to 1.6); check passes after both	holds
+2026-12-18T04:34:29Z	joints-attached	sync	04486ae	9edb9bbf42658749	read a611bbf (validation in compile, step floor, point cap, non-number t) and 04486ae (fish body wave power 2 to 1.6); check passes after both	holds
+2026-12-18T04:34:29Z	finite-pose	sync	04486ae	9edb9bbf42658749	read a611bbf (validation in compile, step floor, point cap, non-number t) and 04486ae (fish body wave power 2 to 1.6); check passes after both	holds
+2026-12-18T04:34:29Z	motions-as-declared	sync	04486ae	9edb9bbf42658749	read a611bbf (validation in compile, step floor, point cap, non-number t) and 04486ae (fish body wave power 2 to 1.6); check passes after both	holds
+2026-12-18T04:34:29Z	path-parse	sync	04486ae	877dbcc6e6664681	read a611bbf (validation in compile, step floor, point cap, non-number t) and 04486ae (fish body wave power 2 to 1.6); check passes after both	holds
+2026-12-18T04:34:29Z	markup-as-svg	sync	04486ae	877dbcc6e6664681	read a611bbf (validation in compile, step floor, point cap, non-number t) and 04486ae (fish body wave power 2 to 1.6); check passes after both	holds
+2026-12-18T04:39:40Z	same-pose	run	7e5631a	9edb9bbf42658749	exit 0, 0.1 s	holds
+2026-12-18T04:39:40Z	rest-is-drawing	run	7e5631a	eea59cedcef3b702	exit 0, 0.9 s	holds
+2026-12-18T04:39:41Z	joints-attached	run	7e5631a	9edb9bbf42658749	exit 0, 0.1 s	holds
+2026-12-18T04:39:41Z	finite-pose	run	7e5631a	9edb9bbf42658749	exit 0, 0 s	holds
+2026-12-18T04:39:41Z	motions-as-declared	run	7e5631a	9edb9bbf42658749	exit 0, 0 s	holds
+2026-12-18T04:39:41Z	path-parse	run	7e5631a	877dbcc6e6664681	exit 0, 0 s	holds
+2026-12-18T04:39:41Z	markup-as-svg	run	7e5631a	877dbcc6e6664681	exit 0, 1.5 s	holds
+2026-12-18T04:39:49Z	still-simplify	add	7e5631a	3dce8d255718f6a0	simplify keeps both ends and every point that strays more than the tolerance, so no left-out point is further than it from the line that replaces it; still svg files come out smaller and draw within 1% of every point	unchecked
+2026-12-18T04:40:08Z	still-simplify	mutate	7e5631a	3dce8d255718f6a0	killed 14 (1 by a timeout), survived 6, invalid 0. 20 planted of 80 possible, seed 1. Report in verify/mutation/still-simplify.txt	killed 14 of 20
+2026-12-18T04:40:49Z	still-simplify	mutate	7787096	3dce8d255718f6a0	killed 17 (1 by a timeout), survived 3, invalid 0. 20 planted of 80 possible, seed 1. Report in verify/mutation/still-simplify.txt	killed 17 of 20
+2026-12-18T04:40:49Z	still-simplify	run	7787096	3dce8d255718f6a0	exit 0, 0.9 s	holds
+2026-12-18T04:40:57Z	same-pose	run	7787096	9edb9bbf42658749	exit 0, 0.1 s	holds
+2026-12-18T04:40:57Z	rest-is-drawing	run	7787096	eea59cedcef3b702	exit 0, 0.9 s	holds
+2026-12-18T04:40:58Z	joints-attached	run	7787096	9edb9bbf42658749	exit 0, 0.1 s	holds
+2026-12-18T04:40:58Z	finite-pose	run	7787096	9edb9bbf42658749	exit 0, 0 s	holds
+2026-12-18T04:40:58Z	motions-as-declared	run	7787096	9edb9bbf42658749	exit 0, 0 s	holds
+2026-12-18T04:40:58Z	path-parse	run	7787096	877dbcc6e6664681	exit 0, 0 s	holds
+2026-12-18T04:40:58Z	markup-as-svg	run	7787096	877dbcc6e6664681	exit 0, 1.4 s	holds
+2026-12-18T04:41:00Z	still-simplify	run	7787096	3dce8d255718f6a0	exit 0, 0.9 s	holds
+2026-12-18T04:45:47Z	same-pose	run	44a2d2b	9edb9bbf42658749	exit 0, 0.1 s	holds
+2026-12-18T04:45:48Z	rest-is-drawing	run	44a2d2b	eea59cedcef3b702	exit 0, 0.9 s	holds
+2026-12-18T04:45:49Z	joints-attached	run	44a2d2b	9edb9bbf42658749	exit 0, 0.1 s	holds
+2026-12-18T04:45:49Z	finite-pose	run	44a2d2b	9edb9bbf42658749	exit 0, 0 s	holds
+2026-12-18T04:45:49Z	motions-as-declared	run	44a2d2b	9edb9bbf42658749	exit 0, 0 s	holds
+2026-12-18T04:45:49Z	path-parse	run	44a2d2b	877dbcc6e6664681	exit 0, 0 s	holds
+2026-12-18T04:45:49Z	markup-as-svg	run	44a2d2b	877dbcc6e6664681	exit 0, 1.5 s	holds
+2026-12-18T04:45:50Z	still-simplify	run	44a2d2b	3dce8d255718f6a0	exit 0, 0.9 s	holds
+2026-12-18T04:45:52Z	waived-site-src	waive	44a2d2b		demo page layout, copy and canvas drawing, and the generate script's file writing: no rule to state beyond what the rig properties and the catalog tests already check	waived
+2026-12-18T04:45:52Z	waived-scripts-generate-tsx	waive	44a2d2b		demo page layout, copy and canvas drawing, and the generate script's file writing: no rule to state beyond what the rig properties and the catalog tests already check	waived
+2026-12-18T04:46:00Z	kit-built	add	44a2d2b	cef4b91e5f4d5991	the generated catalog and rigs are what a fresh build of the rig drafts makes: every old piece keeps its id and drawing, every rig's catalog body is its still pose, and the palette is the same in JSON, JS and CSS	unchecked
+2026-12-18T04:46:01Z	kit-built	mutate	44a2d2b	cef4b91e5f4d5991	killed 12, survived 0, invalid 0. 12 planted of 1036 possible, seed 1. Report in verify/mutation/kit-built.txt	killed 12 of 12
+2026-12-18T04:46:01Z	kit-built	run	44a2d2b	cef4b91e5f4d5991	exit 0, 0.1 s	holds
+2026-12-18T04:46:01Z	waived-src-index-ts	waive	44a2d2b		export lists, and the React wrappers that only hand a pose to PoseView on a clock; the pose they draw is covered by the rig properties	waived
+2026-12-18T04:46:01Z	waived-src-rig-index-ts	waive	44a2d2b		export lists, and the React wrappers that only hand a pose to PoseView on a clock; the pose they draw is covered by the rig properties	waived
+2026-12-18T04:46:01Z	waived-src-react-index-ts	waive	44a2d2b		export lists, and the React wrappers that only hand a pose to PoseView on a clock; the pose they draw is covered by the rig properties	waived
+2026-12-18T04:46:01Z	waived-src-react-rig-tsx	waive	44a2d2b		export lists, and the React wrappers that only hand a pose to PoseView on a clock; the pose they draw is covered by the rig properties	waived
+2026-12-18T04:46:01Z	waived-src-react-pond-tsx	waive	44a2d2b		export lists, and the React wrappers that only hand a pose to PoseView on a clock; the pose they draw is covered by the rig properties	waived
+2026-12-18T04:46:05Z	same-pose	run	44a2d2b	9edb9bbf42658749	exit 0, 0.1 s	holds
+2026-12-18T04:46:05Z	rest-is-drawing	run	44a2d2b	eea59cedcef3b702	exit 0, 1 s	holds
+2026-12-18T04:46:06Z	joints-attached	run	44a2d2b	9edb9bbf42658749	exit 0, 0.1 s	holds
+2026-12-18T04:46:06Z	finite-pose	run	44a2d2b	9edb9bbf42658749	exit 0, 0 s	holds
+2026-12-18T04:46:06Z	motions-as-declared	run	44a2d2b	9edb9bbf42658749	exit 0, 0 s	holds
+2026-12-18T04:46:06Z	path-parse	run	44a2d2b	877dbcc6e6664681	exit 0, 0 s	holds
+2026-12-18T04:46:06Z	markup-as-svg	run	44a2d2b	877dbcc6e6664681	exit 0, 1.5 s	holds
+2026-12-18T04:46:07Z	still-simplify	run	44a2d2b	3dce8d255718f6a0	exit 0, 0.9 s	holds
+2026-12-18T04:46:08Z	kit-built	run	44a2d2b	cef4b91e5f4d5991	exit 0, 0.1 s	holds
+2026-12-18T04:46:11Z	waived-src-svg-ts	waive	13f466f		this branch only adds an optional rig id field to the Asset type; toSvg itself is unchanged and the old-piece test in kit-built covers it	waived
+2026-12-18T05:27:04Z	kit-round-trip	add	08cfbcc	0dfeab6f7ada076f	Every kit rig opened as drawings (docFromRig) and read back (rigsOf) poses within 1e-6 of the kit rig at rest and at five times, shadow included	unchecked
+2026-12-18T05:27:04Z	hang-keeps-place	add	08cfbcc	0dfeab6f7ada076f	Hanging a drawing on another and letting it go never moves it; moving the parent carries the child, moving the child keeps the parent; a gone parent lets the child go in place; loops and lettering are refused	unchecked
+2026-12-18T05:27:04Z	bend-moves	add	08cfbcc	0dfeab6f7ada076f	A single drawing with any named move poses, is unchanged at rest, and is drawn differently a quarter period apart	unchecked
+2026-12-18T05:27:08Z	kit-round-trip	amend	08cfbcc	0dfeab6f7ada076f	was {"property":"Every kit rig opened as drawings (docFromRig) and read back (rigsOf) poses within 1e-6 of the kit rig at rest and at five times, shadow included","covers":"src/doc/bend.ts","command":"bun test src/doc/bend.test.ts -t 'poses as the kit'","level":"exhaustive"} evidence: nine kit rigs at six times, not every time	unchecked
+2026-12-18T05:27:08Z	kit-round-trip	run	08cfbcc	0dfeab6f7ada076f	exit 0, 0.1 s	holds
+2026-12-18T05:27:08Z	hang-keeps-place	run	08cfbcc	0dfeab6f7ada076f	exit 0, 0 s	holds
+2026-12-18T05:27:08Z	bend-moves	run	08cfbcc	0dfeab6f7ada076f	exit 0, 0 s	holds
+2026-12-18T05:27:10Z	kit-round-trip	mutate	08cfbcc	0dfeab6f7ada076f	killed 3, survived 57, invalid 0. 60 planted of 947 possible, seed 1. Report in verify/mutation/kit-round-trip.txt	killed 3 of 60
+2026-12-18T05:27:10Z	hang-keeps-place	mutate	08cfbcc	0dfeab6f7ada076f	killed 12, survived 48, invalid 0. 60 planted of 947 possible, seed 1. Report in verify/mutation/hang-keeps-place.txt	killed 12 of 60
+2026-12-18T05:27:11Z	bend-moves	mutate	08cfbcc	0dfeab6f7ada076f	killed 10, survived 50, invalid 0. 60 planted of 947 possible, seed 1. Report in verify/mutation/bend-moves.txt	killed 10 of 60
+2026-12-18T05:27:30Z	bend-settings	add	08cfbcc	0dfeab6f7ada076f	How much multiplies every swing and how fast divides every period and delay; a drawing's size never changes how it bends in its own units, and a hung drawing of another size is drawn at its size relative to the root	unchecked
+2026-12-18T05:27:31Z	bend-settings	mutate	3810840	0dfeab6f7ada076f	killed 5, survived 55, invalid 0. 60 planted of 947 possible, seed 1. Report in verify/mutation/bend-settings.txt	killed 5 of 60
+2026-12-18T05:27:37Z	bend-settings	run	3810840	0dfeab6f7ada076f	exit 0, 0 s	holds
+2026-12-18T05:45:10Z	waived-src-doc-ts	waive	9693375		an export line and an optional bend field on the node type; the bend data itself is covered by the bend properties	waived
+2026-12-18T05:45:10Z	waived-src-doc-model-ts	waive	9693375		an export line and an optional bend field on the node type; the bend data itself is covered by the bend properties	waived
+2026-12-18T05:45:10Z	waived-src-doc-render-ts	waive	9693375		localMarkup only draws a node with its pose zeroed through the existing nodeMarkup; the kit round trip and one-drawing properties pose its output	waived
+2026-12-18T06:02:10Z	moving-svg	add	1e7cc7a	729784814229e037	A moving SVG gives every animated outline the same points in every moment, closes its loop, leaves unmoving outlines still, fits all periods to one loop within 12 percent, and a drawing with nothing that bends saves exactly as the still file	unchecked
+2026-12-18T06:02:22Z	moving-svg	mutate	1e7cc7a	729784814229e037	killed 25 (2 by a timeout), survived 35, invalid 0. 60 planted of 197 possible, seed 1. Report in verify/mutation/moving-svg.txt	killed 25 of 60
+2026-12-18T06:02:22Z	moving-svg	run	1e7cc7a	729784814229e037	exit 0, 0.1 s	holds

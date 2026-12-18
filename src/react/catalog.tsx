@@ -47,6 +47,7 @@ import {
   TreeSpruceB,
   Woodpile,
 } from "./nature";
+import { LilyPad, WaterLily } from "./pond";
 import {
   Cabin,
   DeskRow,
@@ -281,6 +282,22 @@ export const catalog: Entry[] = [
     element: <Swamp />,
   },
   { id: "reed", name: "Reeds", category: "water", about: "Two reeds.", component: "Reed", element: <Reed /> },
+  {
+    id: "lily-pad",
+    name: "Lily pad",
+    category: "water",
+    about: "A lily pad with its notch, seen from above.",
+    component: "LilyPad",
+    element: <LilyPad />,
+  },
+  {
+    id: "water-lily",
+    name: "Water lily",
+    category: "water",
+    about: "A pink water lily in flower.",
+    component: "WaterLily",
+    element: <WaterLily />,
+  },
   {
     id: "rowboat",
     name: "Rowboat",

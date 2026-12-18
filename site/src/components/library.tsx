@@ -182,7 +182,9 @@ function Detail({ asset, dark }: { asset: Asset; dark: boolean }) {
   const panel = useRef<HTMLDivElement>(null);
   const moves = motion === "none" ? null : (motion as (typeof whole)[number]["id"]);
   const file = () => toSvg(asset, { palette, motion: moves });
-  const usage = `import { ${asset.component} } from "@vastamaki/assets/react";\n\n<${asset.component} x={0} y={0} />`;
+  const usage = asset.rig
+    ? `import { rigById } from "@vastamaki/assets";\nimport { Rig } from "@vastamaki/assets/react";\n\n<Rig rig={rigById["${asset.rig}"]} x={0} y={0} />`
+    : `import { ${asset.component} } from "@vastamaki/assets/react";\n\n<${asset.component} x={0} y={0} />`;
 
   useEffect(() => {
     panel.current?.focus();
@@ -236,24 +238,27 @@ function Detail({ asset, dark }: { asset: Asset; dark: boolean }) {
               onChange={setPalette}
             />
           </div>
-          <div>
-            <h3 className="m-0 mb-1.5 text-sm font-normal text-muted">Motion</h3>
-            <Choice
-              label="Motion"
-              value={motion}
-              options={[
-                { value: "none", label: "None" },
-                ...whole.map((one) => ({ value: one.id as string, label: one.name })),
-              ]}
-              onChange={setMotion}
-            />
-            {asset.animations.length > 0 && (
-              <p className="mt-2 mb-0 text-sm text-muted">
-                Already moves by itself:{" "}
-                {asset.animations.map((id) => animations.find((one) => one.id === id)?.name.toLowerCase()).join(", ")}.
-              </p>
-            )}
-          </div>
+          {!asset.rig && (
+            <div>
+              <h3 className="m-0 mb-1.5 text-sm font-normal text-muted">Motion</h3>
+              <Choice
+                label="Motion"
+                value={motion}
+                options={[
+                  { value: "none", label: "None" },
+                  ...whole.map((one) => ({ value: one.id as string, label: one.name })),
+                ]}
+                onChange={setMotion}
+              />
+              {asset.animations.length > 0 && (
+                <p className="mt-2 mb-0 text-sm text-muted">
+                  Already moves by itself:{" "}
+                  {asset.animations.map((id) => animations.find((one) => one.id === id)?.name.toLowerCase()).join(", ")}
+                  .
+                </p>
+              )}
+            </div>
+          )}
 
           <div className="grid grid-cols-2 gap-2">
             <Button
@@ -270,13 +275,23 @@ function Detail({ asset, dark }: { asset: Asset; dark: boolean }) {
               {done === "svg" ? <HugeiconsIcon icon={Tick02Icon} /> : <HugeiconsIcon icon={Copy01Icon} />}
               {done === "svg" ? "Copied" : "Copy SVG"}
             </Button>
-            <a
-              href={`#/edit?remix=${asset.id}`}
-              className="col-span-2 inline-flex h-9 items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-medium transition-colors hover:border-ink [&_svg]:size-4"
-            >
-              <HugeiconsIcon icon={Add01Icon} />
-              Change it in the editor
-            </a>
+            {asset.rig ? (
+              <a
+                href={`#/edit?rig=${asset.rig}`}
+                className="col-span-2 inline-flex h-9 items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-medium transition-colors hover:border-ink [&_svg]:size-4"
+              >
+                <HugeiconsIcon icon={Add01Icon} />
+                Change it in the editor
+              </a>
+            ) : (
+              <a
+                href={`#/edit?remix=${asset.id}`}
+                className="col-span-2 inline-flex h-9 items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-medium transition-colors hover:border-ink [&_svg]:size-4"
+              >
+                <HugeiconsIcon icon={Add01Icon} />
+                Change it in the editor
+              </a>
+            )}
           </div>
 
           <div>

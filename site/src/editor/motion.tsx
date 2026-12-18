@@ -1,11 +1,13 @@
 import { Add01Icon, ArrowDown01Icon, Delete02Icon, PauseIcon, PlayIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
+  bendable,
   find,
   type MoveId,
   moveSeconds,
   moveStyle,
   moves,
+  moving,
   type Node,
   roundOf,
   spanOf,
@@ -18,6 +20,7 @@ import {
 } from "@vastamaki/assets";
 import { useState } from "react";
 import { changeAll } from "./actions";
+import { BendMoves } from "./bend-panel";
 import { useEditing } from "./context";
 import { Among, Slider, seconds, stopName } from "./controls";
 
@@ -300,7 +303,7 @@ function Stagger({ nodes }: { nodes: Node[] }) {
   );
 }
 
-type Mode = "still" | "ready" | "custom";
+type Mode = "still" | "ready" | "bend" | "custom";
 
 export function Motion() {
   const editing = useEditing();
@@ -315,26 +318,46 @@ export function Motion() {
     ? "ready"
     : one.keys.length > 1
       ? "custom"
-      : one.motion || browsing === one.id
-        ? "ready"
-        : "still";
+      : moving(one.bend) || browsing === `bend:${one.id}`
+        ? "bend"
+        : one.motion || browsing === one.id
+          ? "ready"
+          : "still";
 
   const switchMode = (to: Mode) => {
     if (!one || to === mode) return;
     editing.setStep(null);
-    setBrowsing(to === "ready" ? one.id : null);
+    setBrowsing(to === "ready" ? one.id : to === "bend" ? `bend:${one.id}` : null);
+    // a bend and the other kinds of moving take turns: choosing one ends the other
+    const unbent = (node: Node): Node => {
+      if (!node.bend) return node;
+      const { move: _, motions: __, amount: ___, speed: ____, from: _____, spine: ______, ...kept } = node.bend;
+      const { bend: _______, ...rest } = node;
+      return (Object.keys(kept).length ? { ...rest, bend: kept } : rest) as Node;
+    };
+    if (to === "bend") {
+      editing.edit(one.id, ({ motion: _, ...rest }) => stepsCleared(rest as Node));
+      return;
+    }
+    // one change, so it is one step to undo
+    const plain = (node: Node): Node => {
+      const { motion: _, ...rest } = mode === "bend" ? unbent(node) : node;
+      return rest as Node;
+    };
     if (to === "custom") {
-      const { motion: _, ...plain } = one;
-      const [next, index] = stepAdded(plain as Node);
+      const [next, index] = stepAdded(plain(one));
       editing.edit(one.id, () => next);
       editing.openStep(one.id, index);
-    } else editing.edit(one.id, ({ motion: _, ...rest }) => stepsCleared(rest as Node));
+    } else editing.edit(one.id, (node) => stepsCleared(plain(node)));
   };
 
   return (
-    <section className="shrink-0 border-t border-line" aria-label="Motion">
+    <section
+      className="-order-1 shrink-0 border-t border-line short:col-start-2 short:border-t-0 lg:order-none"
+      aria-label="Motion"
+    >
       <style>{previewStyles}</style>
-      <div className="flex h-12 items-center gap-3 px-3 sm:px-5">
+      <div className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 sm:px-5 xl:flex-nowrap xl:py-0">
         <button
           type="button"
           aria-expanded={open}
@@ -357,9 +380,10 @@ export function Motion() {
             options={[
               { value: "still", label: "Still" },
               { value: "ready", label: "Ready-made" },
+              { value: "bend", label: "Bend" },
               { value: "custom", label: "Custom" },
             ]}
-            className="shrink-0"
+            className="order-last w-full shrink-0 xl:order-none xl:w-auto"
             onChange={switchMode}
           />
         )}
@@ -383,11 +407,17 @@ export function Motion() {
             <ReadyMoves nodes={nodes} still />
           ) : mode === "custom" ? (
             <CustomPath node={one} />
+          ) : mode === "bend" ? (
+            <BendMoves node={one} />
           ) : mode === "ready" ? (
             <ReadyMoves nodes={nodes} still={false} />
+          ) : bendable(doc, one) ? (
+            // a still drawing offers its bends at once: choose it, click Swim
+            <BendMoves node={one} />
           ) : (
             <p className="m-0 flex h-full items-center justify-center text-center text-sm leading-relaxed text-muted">
-              It stays still. Choose Ready-made for a sway, a bob or a spin, or Custom to show it where to go.
+              It stays still. Choose Ready-made for a sway, a bob or a spin, Bend to make the whole drawing swim or
+              sway, or Custom to show it where to go.
             </p>
           )}
         </div>

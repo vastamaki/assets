@@ -1,0 +1,27 @@
+$ bun test src/rig/rig.test.ts -t "the kit"
+mutate kit-built
+files src/react/rigged.tsx
+planted 12 of 1036 possible edits (sampled, seed 1, at most 12).
+killed    12. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     12 of 12 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    src/react/rigged.tsx:109  word: "minnow" becomes "react". exit 1
+  killed    src/react/rigged.tsx:149  arithmetic: / becomes *. exit 1
+  killed    src/react/rigged.tsx:168  compare: > becomes >=. exit 1
+  killed    src/react/rigged.tsx:197  compare: < becomes <=. exit 1
+  killed    src/react/rigged.tsx:286  word: "8" becomes "kohaku". exit 1
+  killed    src/react/rigged.tsx:326  number: 0.3 becomes 1.3. exit 1
+  killed    src/react/rigged.tsx:389  word: "tancho" becomes "showa". exit 1
+  killed    src/react/rigged.tsx:469  word: "far-wing" becomes "none". exit 1
+  killed    src/react/rigged.tsx:479  word: "body" becomes "none". exit 1
+  killed    src/react/rigged.tsx:487  number: 27 becomes 28. exit 1
+  killed    src/react/rigged.tsx:513  word: "head" becomes "none". exit 1
+  killed    src/react/rigged.tsx:521  word: "follow" becomes "kohaku". exit 1

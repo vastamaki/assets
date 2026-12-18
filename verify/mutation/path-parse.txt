@@ -1,0 +1,84 @@
+$ bun test src/rig/rig.test.ts -t "path data"
+mutate path-parse
+files src/rig/markup.ts, src/rig/path.ts
+planted 40 of 1243 possible edits (sampled, seed 1, at most 40).
+killed    15. The check failed on a planted defect.
+survived  25. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     15 of 40 caught of the defects that ran, 37.5%.
+
+survivors. Each is a defect the check did not notice.
+  src/rig/markup.ts:34  word: "evenodd" becomes "butt"
+  src/rig/markup.ts:46  word: "fill-opacity" becomes "bevel"
+  src/rig/markup.ts:91  word: "fill-opacity" becomes "round"
+  src/rig/markup.ts:93  word: "stroke-linecap" becomes "bevel"
+  src/rig/markup.ts:111  word: "rx" becomes "nonzero"
+  src/rig/markup.ts:133  word: "rect" becomes "butt"
+  src/rig/markup.ts:133  word: "rect" becomes "miter"
+  src/rig/markup.ts:133  word: "polyline" becomes "bevel"
+  src/rig/markup.ts:158  condition: hidden > 0 becomes false
+  src/rig/markup.ts:171  word: "none" becomes "miter"
+  src/rig/path.ts:38  number: 1 becomes 0
+  src/rig/path.ts:60  operand: delete && c !== undefined
+  src/rig/path.ts:66  word: "skewY" becomes "skewX"
+  src/rig/path.ts:67  number: 1 becomes 0
+  src/rig/path.ts:98  word: "l" becomes "scale"
+  src/rig/path.ts:150  number: 0 becomes 1
+  src/rig/path.ts:178  arithmetic: * becomes /
+  src/rig/path.ts:212  compare: > becomes >=
+  src/rig/path.ts:216  arithmetic: * becomes /
+  src/rig/path.ts:220  arithmetic: * becomes /
+  src/rig/path.ts:221  arithmetic: + becomes -
+  src/rig/path.ts:221  arithmetic: / becomes *
+  src/rig/path.ts:233  arithmetic: * becomes /
+  src/rig/path.ts:329  operand: delete || ry <= 0
+  src/rig/path.ts:329  compare: <= becomes <
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  src/rig/markup.ts:34  word: "evenodd" becomes "butt"
+  killed    src/rig/markup.ts:43  word: "fill" becomes "butt". exit 1
+  killed    src/rig/markup.ts:45  word: "stroke-width" becomes "miter". exit 1
+  survived  src/rig/markup.ts:46  word: "fill-opacity" becomes "bevel"
+  survived  src/rig/markup.ts:91  word: "fill-opacity" becomes "round"
+  survived  src/rig/markup.ts:93  word: "stroke-linecap" becomes "bevel"
+  survived  src/rig/markup.ts:111  word: "rx" becomes "nonzero"
+  killed    src/rig/markup.ts:133  word: "path" becomes "miter". exit 1
+  survived  src/rig/markup.ts:133  word: "rect" becomes "butt"
+  survived  src/rig/markup.ts:133  word: "rect" becomes "miter"
+  survived  src/rig/markup.ts:133  word: "polyline" becomes "bevel"
+  survived  src/rig/markup.ts:158  condition: hidden > 0 becomes false
+  killed    src/rig/markup.ts:165  condition: name === "g" || name === "svg" || name === "a" becomes true. exit 1
+  survived  src/rig/markup.ts:171  word: "none" becomes "miter"
+  killed    src/rig/path.ts:19  number: 0 becomes 1. exit 1
+  killed    src/rig/path.ts:27  number: 5 becomes 6. exit 1
+  killed    src/rig/path.ts:27  number: 4 becomes 5. exit 1
+  survived  src/rig/path.ts:38  number: 1 becomes 0
+  killed    src/rig/path.ts:53  number: 0 becomes 1. exit 1
+  killed    src/rig/path.ts:56  arithmetic: * becomes /. exit 1
+  survived  src/rig/path.ts:60  operand: delete && c !== undefined
+  survived  src/rig/path.ts:66  word: "skewY" becomes "skewX"
+  survived  src/rig/path.ts:67  number: 1 becomes 0
+  killed    src/rig/path.ts:82  number: 2 becomes 3. exit 1
+  killed    src/rig/path.ts:82  number: 6 becomes 7. exit 1
+  survived  src/rig/path.ts:98  word: "l" becomes "scale"
+  survived  src/rig/path.ts:150  number: 0 becomes 1
+  survived  src/rig/path.ts:178  arithmetic: * becomes /
+  killed    src/rig/path.ts:205  arithmetic: - becomes +. exit 1
+  survived  src/rig/path.ts:212  compare: > becomes >=
+  survived  src/rig/path.ts:216  arithmetic: * becomes /
+  survived  src/rig/path.ts:220  arithmetic: * becomes /
+  survived  src/rig/path.ts:221  arithmetic: + becomes -
+  survived  src/rig/path.ts:221  arithmetic: / becomes *
+  survived  src/rig/path.ts:233  arithmetic: * becomes /
+  killed    src/rig/path.ts:259  arithmetic: + becomes -. exit 1
+  killed    src/rig/path.ts:267  number: 1 becomes 0. exit 1
+  killed    src/rig/path.ts:286  arithmetic: + becomes -. exit 1
+  survived  src/rig/path.ts:329  operand: delete || ry <= 0
+  survived  src/rig/path.ts:329  compare: <= becomes <

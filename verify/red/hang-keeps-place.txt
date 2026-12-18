@@ -1,0 +1,28 @@
+# made by 100x verify mutate
+# command: bun test src/doc/bend.test.ts -t 'hang off each other'
+# defect: src/doc/bend.ts:131 word: "flap" becomes "ripple"
+# exit: 1
+# digest: a94af195c85161f7
+FAIL  hang-keeps-place. a planted defect made the check fail at src/doc/bend.ts:131: word: "flap" becomes "ripple" (exit 1)
+bun test v1.4.5 (a7733435c)
+
+src/doc/bend.test.ts:
+178 |         throw new Error(`${where}: angle must be a number`);
+179 |     }
+180 |     for (const motion of part.motions ?? []) {
+181 |       const kind = (motion as { kind?: unknown }).kind;
+182 |       if (kind !== "wave" && kind !== "sway" && kind !== "follow" && kind !== "flap")
+183 |         throw new Error(`${where}: no motion called ${String(kind)}; there are wave, sway, follow and flap`);
+                                                                                                                 ^
+error: rig body, part fin: no motion called ripple; there are wave, sway, follow and flap
+      at check (<project>/src/rig/rig.ts:183:108)
+      at compile (<project>/src/rig/rig.ts:201:3)
+      at pose (<project>/src/rig/rig.ts:376:28)
+      at <anonymous> (<project>/src/doc/bend.test.ts:161:18)
+(fail) drawings that hang off each other > a drawing's rig at rest draws it where the sheet has it [0.76ms]
+
+ 4 pass
+ 14 filtered out
+ 1 fail
+ 20 expect() calls
+Ran 5 tests across 1 file. [7.00ms]

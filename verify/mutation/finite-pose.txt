@@ -1,0 +1,96 @@
+$ bun test src/rig/rig.test.ts -t "never comes apart"
+mutate finite-pose
+files src/rig/rig.ts
+planted 40 of 571 possible edits (sampled, seed 1, at most 40).
+killed    3. The check failed on a planted defect.
+survived  37. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     3 of 40 caught of the defects that ran, 7.5%.
+
+survivors. Each is a defect the check did not notice.
+  src/rig/rig.ts:38  word: "flap" becomes "wave"
+  src/rig/rig.ts:38  word: "flap" becomes "done"
+  src/rig/rig.ts:153  number: 180 becomes 181
+  src/rig/rig.ts:168  arithmetic: - becomes +
+  src/rig/rig.ts:174  number: 0 becomes 1
+  src/rig/rig.ts:187  number: 1 becomes 0
+  src/rig/rig.ts:187  number: 0 becomes 1
+  src/rig/rig.ts:197  word: "done" becomes "visiting"
+  src/rig/rig.ts:200  word: "done" becomes "visiting"
+  src/rig/rig.ts:234  number: 1.5 becomes 2.5
+  src/rig/rig.ts:235  word: "wave" becomes "visiting"
+  src/rig/rig.ts:238  number: 1 becomes 0
+  src/rig/rig.ts:245  number: 1 becomes 0
+  src/rig/rig.ts:247  arithmetic: - becomes +
+  src/rig/rig.ts:258  compare: < becomes <=
+  src/rig/rig.ts:283  arithmetic: - becomes +
+  src/rig/rig.ts:286  arithmetic: + becomes -
+  src/rig/rig.ts:288  arithmetic: / becomes *
+  src/rig/rig.ts:297  arithmetic: - becomes +
+  src/rig/rig.ts:306  operand: delete !spine ||
+  src/rig/rig.ts:308  number: 1 becomes 0
+  src/rig/rig.ts:309  number: 1 becomes 0
+  src/rig/rig.ts:313  word: "spine" becomes "sway"
+  src/rig/rig.ts:322  number: 0 becomes 1
+  src/rig/rig.ts:349  word: "flap" becomes "done"
+  src/rig/rig.ts:350  arithmetic: / becomes *
+  src/rig/rig.ts:362  number: 1 becomes 0
+  src/rig/rig.ts:370  number: 0 becomes 1
+  src/rig/rig.ts:377  number: 0 becomes 1
+  src/rig/rig.ts:377  number: 0 becomes 1
+  src/rig/rig.ts:377  number: 0 becomes 1
+  src/rig/rig.ts:378  number: 0 becomes 1
+  src/rig/rig.ts:388  logic: || becomes &&
+  src/rig/rig.ts:393  arithmetic: + becomes -
+  src/rig/rig.ts:410  arithmetic: + becomes -
+  src/rig/rig.ts:435  word: "none" becomes "sway"
+  src/rig/rig.ts:447  condition: !Number.isFinite(x0) becomes true
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  src/rig/rig.ts:38  word: "flap" becomes "wave"
+  survived  src/rig/rig.ts:38  word: "flap" becomes "done"
+  survived  src/rig/rig.ts:153  number: 180 becomes 181
+  survived  src/rig/rig.ts:168  arithmetic: - becomes +
+  survived  src/rig/rig.ts:174  number: 0 becomes 1
+  survived  src/rig/rig.ts:187  number: 1 becomes 0
+  survived  src/rig/rig.ts:187  number: 0 becomes 1
+  survived  src/rig/rig.ts:197  word: "done" becomes "visiting"
+  survived  src/rig/rig.ts:200  word: "done" becomes "visiting"
+  survived  src/rig/rig.ts:234  number: 1.5 becomes 2.5
+  survived  src/rig/rig.ts:235  word: "wave" becomes "visiting"
+  survived  src/rig/rig.ts:238  number: 1 becomes 0
+  survived  src/rig/rig.ts:245  number: 1 becomes 0
+  survived  src/rig/rig.ts:247  arithmetic: - becomes +
+  survived  src/rig/rig.ts:258  compare: < becomes <=
+  survived  src/rig/rig.ts:283  arithmetic: - becomes +
+  survived  src/rig/rig.ts:286  arithmetic: + becomes -
+  survived  src/rig/rig.ts:288  arithmetic: / becomes *
+  survived  src/rig/rig.ts:297  arithmetic: - becomes +
+  killed    src/rig/rig.ts:306  condition: !spine || !bent becomes false. exit 1
+  survived  src/rig/rig.ts:306  operand: delete !spine ||
+  survived  src/rig/rig.ts:308  number: 1 becomes 0
+  survived  src/rig/rig.ts:309  number: 1 becomes 0
+  survived  src/rig/rig.ts:313  word: "spine" becomes "sway"
+  survived  src/rig/rig.ts:322  number: 0 becomes 1
+  survived  src/rig/rig.ts:349  word: "flap" becomes "done"
+  survived  src/rig/rig.ts:350  arithmetic: / becomes *
+  survived  src/rig/rig.ts:362  number: 1 becomes 0
+  survived  src/rig/rig.ts:370  number: 0 becomes 1
+  survived  src/rig/rig.ts:377  number: 0 becomes 1
+  survived  src/rig/rig.ts:377  number: 0 becomes 1
+  survived  src/rig/rig.ts:377  number: 0 becomes 1
+  survived  src/rig/rig.ts:378  number: 0 becomes 1
+  killed    src/rig/rig.ts:388  condition: !spine || !bent becomes false. exit 1
+  survived  src/rig/rig.ts:388  logic: || becomes &&
+  survived  src/rig/rig.ts:393  arithmetic: + becomes -
+  killed    src/rig/rig.ts:405  compare: < becomes <=. exit 1
+  survived  src/rig/rig.ts:410  arithmetic: + becomes -
+  survived  src/rig/rig.ts:435  word: "none" becomes "sway"
+  survived  src/rig/rig.ts:447  condition: !Number.isFinite(x0) becomes true

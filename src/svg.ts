@@ -11,6 +11,8 @@ export interface Asset {
   body: string;
   animations: readonly AnimationId[];
   motion?: AnimationId;
+  /** Set when the piece is a rig: its id in `rigById`. The body is its still pose. */
+  rig?: string;
 }
 
 export interface SvgOptions {

@@ -1,0 +1,99 @@
+# made by 100x verify mutate
+# command: bun test src/doc/bend.test.ts -t 'poses as the kit'
+# defect: src/doc/bend.ts:511 number: 0 becomes 1
+# exit: 1
+# digest: 29900114e7fd9887
+FAIL  kit-round-trip. a planted defect made the check fail at src/doc/bend.ts:511: number: 0 becomes 1 (exit 1)
+bun test v1.4.5 (a7733435c)
+
+src/doc/bend.test.ts:
+27 |         const mine = placed(pose(one.rig, t), root);
+28 |         const theirs = placed(pose(kit, t), root);
+29 |         expect(mine.length).toBe(theirs.length);
+30 |         let worst = 0;
+31 |         for (let i = 0; i < mine.length; i++) worst = Math.max(worst, Math.abs((mine[i] ?? 0) - (theirs[i] ?? 0)));
+32 |         expect(worst).toBeLessThan(1e-6);
+                           ^
+error: expect(received).toBeLessThan(expected)
+
+Expected: < 0.000001
+Received: 3.0662684450195243
+
+      at <anonymous> (<project>/src/doc/bend.test.ts:32:23)
+(fail) kit rigs as drawings > koi-swimming poses as the kit's rig [9.18ms]
+27 |         const mine = placed(pose(one.rig, t), root);
+28 |         const theirs = placed(pose(kit, t), root);
+29 |         expect(mine.length).toBe(theirs.length);
+30 |         let worst = 0;
+31 |         for (let i = 0; i < mine.length; i++) worst = Math.max(worst, Math.abs((mine[i] ?? 0) - (theirs[i] ?? 0)));
+32 |         expect(worst).toBeLessThan(1e-6);
+                           ^
+error: expect(received).toBeLessThan(expected)
+
+Expected: < 0.000001
+Received: 3.0662684450195243
+
+      at <anonymous> (<project>/src/doc/bend.test.ts:32:23)
+(fail) kit rigs as drawings > koi-showa-swimming poses as the kit's rig [5.51ms]
+27 |         const mine = placed(pose(one.rig, t), root);
+28 |         const theirs = placed(pose(kit, t), root);
+29 |         expect(mine.length).toBe(theirs.length);
+30 |         let worst = 0;
+31 |         for (let i = 0; i < mine.length; i++) worst = Math.max(worst, Math.abs((mine[i] ?? 0) - (theirs[i] ?? 0)));
+32 |         expect(worst).toBeLessThan(1e-6);
+                           ^
+error: expect(received).toBeLessThan(expected)
+
+Expected: < 0.000001
+Received: 3.0662684450195243
+
+      at <anonymous> (<project>/src/doc/bend.test.ts:32:23)
+(fail) kit rigs as drawings > koi-tancho-swimming poses as the kit's rig [2.28ms]
+27 |         const mine = placed(pose(one.rig, t), root);
+28 |         const theirs = placed(pose(kit, t), root);
+29 |         expect(mine.length).toBe(theirs.length);
+30 |         let worst = 0;
+31 |         for (let i = 0; i < mine.length; i++) worst = Math.max(worst, Math.abs((mine[i] ?? 0) - (theirs[i] ?? 0)));
+32 |         expect(worst).toBeLessThan(1e-6);
+                           ^
+error: expect(received).toBeLessThan(expected)
+
+Expected: < 0.000001
+Received: 3.0662684450195243
+
+      at <anonymous> (<project>/src/doc/bend.test.ts:32:23)
+(fail) kit rigs as drawings > koi-ogon-swimming poses as the kit's rig [2.83ms]
+27 |         const mine = placed(pose(one.rig, t), root);
+28 |         const theirs = placed(pose(kit, t), root);
+29 |         expect(mine.length).toBe(theirs.length);
+30 |         let worst = 0;
+31 |         for (let i = 0; i < mine.length; i++) worst = Math.max(worst, Math.abs((mine[i] ?? 0) - (theirs[i] ?? 0)));
+32 |         expect(worst).toBeLessThan(1e-6);
+                           ^
+error: expect(received).toBeLessThan(expected)
+
+Expected: < 0.000001
+Received: 3.0657373653807483
+
+      at <anonymous> (<project>/src/doc/bend.test.ts:32:23)
+(fail) kit rigs as drawings > minnow-swimming poses as the kit's rig [2.19ms]
+27 |         const mine = placed(pose(one.rig, t), root);
+28 |         const theirs = placed(pose(kit, t), root);
+29 |         expect(mine.length).toBe(theirs.length);
+30 |         let worst = 0;
+31 |         for (let i = 0; i < mine.length; i++) worst = Math.max(worst, Math.abs((mine[i] ?? 0) - (theirs[i] ?? 0)));
+32 |         expect(worst).toBeLessThan(1e-6);
+                           ^
+error: expect(received).toBeLessThan(expected)
+
+Expected: < 0.000001
+Received: 0.2738864405256649
+
+      at <anonymous> (<project>/src/doc/bend.test.ts:32:23)
+(fail) kit rigs as drawings > gull-flying poses as the kit's rig [2.65ms]
+
+ 3 pass
+ 10 filtered out
+ 6 fail
+ 81 expect() calls
+Ran 9 tests across 1 file. [42.00ms]

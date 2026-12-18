@@ -1,0 +1,29 @@
+# made by 100x verify mutate
+# command: bun test src/rig/rig.test.ts -t "path data"
+# defect: src/rig/markup.ts:43 word: "fill" becomes "butt"
+# exit: 1
+# digest: 25a62e9f84124d3c
+FAIL  path-parse. a planted defect made the check fail at src/rig/markup.ts:43: word: "fill" becomes "butt" (exit 1)
+bun test v1.4.5 (a7733435c)
+
+src/rig/rig.test.ts:
+81 | 
+82 |   test("markup keeps the paint its groups hand down", () => {
+83 |     const [shape] = readMarkup(
+84 |       '<g fill="var(--a-red)" stroke="#000" stroke-width="2" opacity="0.5"><g transform="scale(2)"><path d="M0 0H4V4Z"/></g></g>',
+85 |     );
+86 |     expect(shape?.paint.fill).toBe("var(--a-red)");
+                                   ^
+error: expect(received).toBe(expected)
+
+Expected: "var(--a-red)"
+Received: "#000"
+
+      at <anonymous> (<project>/src/rig/rig.test.ts:86:31)
+(fail) path data > markup keeps the paint its groups hand down [0.36ms]
+
+ 6 pass
+ 22 filtered out
+ 1 fail
+ 175 expect() calls
+Ran 7 tests across 1 file. [22.00ms]
